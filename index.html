@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>STUDENT SUREPLUG - ADMIN</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#0a0f1e;color:#fff;min-height:100vh;padding:12px}
+.wrap{max-width:520px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #1e293b;margin-bottom:12px}
+header b{font-size:16px} header b span{color:#00e6a0} header small{display:block;font-size:9px;letter-spacing:2px;color:#ffd700}
+.logout{background:#1a1e35;color:#fff;border:1px solid #333;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:700}
+.login-box{background:#0d1326;border:2px solid #ffd700;border-radius:14px;padding:24px 16px;text-align:center;margin-top:40px}
+.login-box h1{font-size:22px} .login-box h1 span{color:#00e6a0} .login-box p{font-size:11px;color:#8a90b0;margin:6px 0 16px}
+.login-box input{width:100%;padding:14px;background:#070816;color:#fff;border:1px solid #444;border-radius:10px;text-align:center;font-size:22px;font-weight:800;letter-spacing:8px;margin-bottom:12px;outline:none}
+.login-box button{width:100%;padding:14px;background:#ffd700;border:none;border-radius:10px;font-weight:800;cursor:pointer;font-size:14px}
+.login-box .err{color:#ff5d70;font-size:12px;margin-top:10px;min-height:16px}
+.login-box .hint{font-size:10px;color:#8a90b0;margin-top:12px}
+.card{background:#0d1326;border:1px solid #1e293b;border-radius:12px;padding:12px;margin-bottom:12px}
+.card h3{font-size:13px;margin-bottom:8px;display:flex;justify-content:space-between} .card h3 span{font-size:11px;color:#8a90b0;font-weight:400}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:#070816;border:1px solid #222;border-radius:10px;padding:10px} .stat small{font-size:10px;color:#8a90b0;display:block} .stat b{font-size:18px} .stat b.gold{color:#ffd700} .stat b.green{color:#00e6a0} .stat b.red{color:#ff2d55}
+label{font-size:11px;color:#8a90b0;display:block;margin:10px 0 4px}
+input,select{width:100%;padding:11px;background:#070816;color:#fff;border:1px solid #444;border-radius:8px;font-size:14px;outline:none}
+.row{display:flex;gap:8px} .row>*{flex:1}
+.btn{width:100%;padding:13px;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-top:10px;font-size:13px}
+.btn-gold{background:#ffd700;color:#000} .btn-green{background:#00e6a0;color:#000} .btn-red{background:#ff2d55;color:#fff} .btn-dark{background:#1a1e35;color:#fff;border:1px solid #333}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.progress{height:10px;background:#070816;border:1px solid #222;border-radius:20px;overflow:hidden;margin-top:8px} .progress i{display:block;height:100%;background:linear-gradient(90deg,#00e6a0,#ffd700);transition:.3s}
+table{width:100%;border-collapse:collapse;font-size:11px} th{color:#8a90b0;text-align:left;padding:6px 3px;border-bottom:1px solid #222} td{padding:7px 3px;border-bottom:1px solid #222;vertical-align:top}
+.win{color:#00e6a0;font-weight:800} .lose{color:#ff5d70;font-weight:800} .playing{color:#ffd700;font-weight:700}
+.badge{display:inline-block;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:800} .badge-live{background:#00e6a0;color:#000} .badge-paused{background:#ff2d55;color:#fff} .badge-ok{background:#12162e;color:#00e6a0;border:1px solid #00e6a0}
+.small{font-size:11px;color:#8a90b0;line-height:1.5} .warn{background:#2a0a0a;border:1px solid #ff2d55;border-radius:10px;padding:10px;font-size:11px;line-height:1.5;margin-bottom:12px}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#0a2a20;border:2px solid #ffd700;padding:10px 14px;border-radius:8px;font-size:12px;z-index:200;display:none;max-width:92vw;text-align:center}
+.hidden{display:none!important}
+.log{font-size:11px;line-height:1.6} .log div{border-bottom:1px solid #1a1e35;padding:6px 0} .log span{color:#8a90b0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- LOGIN - PIN ONLY, NO EMAIL -->
+<div id="loginBox" class="login-box">
+  <h1>STUDENT <span>SUREPLUG</span></h1>
+  <p>ADMIN DASHBOARD • PRIVATE</p>
+  <input id="pinInput" type="password" inputmode="numeric" placeholder="••••" maxlength="6" autocomplete="off">
+  <button onclick="checkPin()">LOGIN</button>
+  <div class="err" id="pinMsg"></div>
+  <div class="hint">Enter admin PIN. Do not share this page URL.<br>After 3 wrong tries, wait 30 seconds.</div>
+</div>
+
+<!-- ADMIN MAIN -->
+<div id="adminMain" class="hidden">
+  <header>
+    <div><b>STUDENT <span>SUREPLUG</span></b><small>ADMIN DASHBOARD</small></div>
+    <button class="logout" onclick="adminLogout()">Logout</button>
+  </header>
+
+  <div class="warn">⚠️ <b>Do not use this to rig rounds.</b> This admin can only set limits BEFORE a round starts and pause NEW bets. It cannot change a crash that already started. Every change is saved in the Audit Log below.</div>
+
+  <div class="card">
+    <h3>📊 Live Status <span id="statusBadge"><span class="badge badge-live">● LIVE</span></span></h3>
+    <div class="stat-grid">
+      <div class="stat"><small>Paid Today</small><b class="gold" id="statPaid">₦0</b></div>
+      <div class="stat"><small>Daily Limit</small><b id="statLimit">₦2,000,000</b></div>
+      <div class="stat"><small>Remaining Today</small><b class="green" id="statRemaining">₦2,000,000</b></div>
+      <div class="stat"><small>Players Online (bets)</small><b id="statOnline">0</b></div>
+    </div>
+    <div class="progress"><i id="paidBar" style="width:0%"></i></div>
+    <p class="small" id="paidPct" style="margin-top:6px">0% of daily limit used</p>
+  </div>
+
+  <div class="card">
+    <h3>🛡️ Exposure Controls <span>Player updates instantly</span></h3>
+    <label>Max Daily Payout (Total wins per day)</label>
+    <input id="maxDaily" type="number" value="2000000" min="10000" step="10000">
+    <div class="row">
+      <div><label>Max Win Per Bet</label><input id="maxWin" type="number" value="500000" min="1000"></div>
+      <div><label>Max Bet Per Round</label><input id="maxBet" type="number" value="100000" min="50"></div>
+    </div>
+    <label>House Edge % (Fixed — do not change after launch)</label>
+    <input id="houseEdge" type="number" value="3" min="1" max="10" step="0.5">
+    <button class="btn btn-gold" onclick="saveExposure()">💾 SAVE LIMITS — APPLY TO ALL PLAYERS</button>
+    <p class="small" style="margin-top:8px">Saved to <b style="color:#fff">game/exposure</b>. Player file listens to this document.</p>
+    <div class="row">
+      <button class="btn btn-red" id="pauseBtn" onclick="togglePause()">⏸️ PAUSE GAME</button>
+      <button class="btn btn-green" onclick="resetDaily()">🔄 RESET DAILY PAID TO ₦0</button>
+    </div>
+    <p class="small">PAUSE stops NEW bets only. A round already flying finishes normally. RESET is for new day at 8am.</p>
+  </div>
+
+  <div class="card">
+    <h3>👥 Live Bets — Real Players Only</h3>
+    <table><thead><tr><th>Player</th><th>Stake</th><th>Result</th><th>Time</th></tr></thead><tbody id="liveBets"><tr><td colspan="4" style="text-align:center;color:#8a90b0">No bets yet</td></tr></tbody></table>
+  </div>
+
+  <div class="card">
+    <h3>💸 Withdrawal Requests <span>Approve manually</span></h3>
+    <table><thead><tr><th>Player</th><th>Amount</th><th>Bank / Acct</th><th>Action</th></tr></thead><tbody id="wdList"><tr><td colspan="4" style="text-align:center;color:#8a90b0">No pending withdrawals</td></tr></tbody></table>
+    <p class="small">Always verify payment in your bank app before clicking Approve. Never approve from screenshot alone.</p>
+  </div>
+
+  <div class="card">
+    <h3>📋 Audit Log <span>Every admin change</span></h3>
+    <div class="log" id="auditLog">No changes yet.</div>
+  </div>
+
+  <div class="card">
+    <h3>🧪 Test</h3>
+    <p class="small">To test that player listens to admin: Open player on another phone → Change a limit here → Click SAVE → Player should update in 1-2 seconds without refresh.</p>
+    <button class="btn btn-dark" onclick="testConnection()">🔍 TEST CONNECTION TO PLAYER FILE</button>
+    <p class="small" id="testResult" style="margin-top:8px"></p>
+  </div>
+
+  <p class="small" style="text-align:center;padding:10px">STUDENT SUREPLUG ADMIN • 18+ Only • Keep this URL private • Log out when done</p>
+</div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
+import { getFirestore, doc, setDoc, getDoc, collection, query, orderBy, limit, onSnapshot, addDoc, serverTimestamp, updateDoc } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
+
+// TODO: MUST BE SAME AS index.html - same projectId, otherwise they won't connect
+const firebaseConfig = { apiKey: "YOUR_API_KEY", authDomain: "YOUR_PROJECT.firebaseapp.com", projectId: "YOUR_PROJECT", storageBucket: "YOUR_PROJECT.firebasestorage.app", messagingSenderId: "YOUR_SENDER_ID", appId: "YOUR_APP_ID" };
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// ===== ADMIN PIN - 1234 =====
+const ADMIN_PIN = "1234";
+let failed = 0; let lockUntil = 0;
+let exposure = { maxDailyPayout: 2000000, maxWinPerBet: 500000, maxBetPerRound: 100000, paused: false, paidToday: 0, houseEdge: 3 };
+
+window.checkPin = function(){
+  const now = Date.now();
+  if(now < lockUntil){ document.getElementById('pinMsg').textContent = 'Too many tries. Wait 30 seconds.'; return; }
+  const pin = document.getElementById('pinInput').value.trim();
+  if(pin === ADMIN_PIN){
+    failed = 0;
+    document.getElementById('loginBox').classList.add('hidden');
+    document.getElementById('adminMain').classList.remove('hidden');
+    sessionStorage.setItem('ssp_admin', '1');
+    loadExposure(); startListeners();
+    showToast('Welcome Admin');
+  } else {
+    failed++;
+    document.getElementById('pinMsg').textContent = 'Wrong PIN! (' + failed + '/3)';
+    document.getElementById('pinInput').value = '';
+    if(failed >= 3){ lockUntil = Date.now() + 30000; document.getElementById('pinMsg').textContent = 'Locked for 30 seconds.'; }
+  }
+};
+window.adminLogout = function(){ sessionStorage.removeItem('ssp_admin'); location.reload(); };
+document.getElementById('pinInput').addEventListener('keypress', (e)=>{ if(e.key === 'Enter') checkPin(); });
+
+// Auto-login if already logged in this session
+if(sessionStorage.getItem('ssp_admin') === '1'){
+  document.getElementById('loginBox').classList.add('hidden');
+  document.getElementById('adminMain').classList.remove('hidden');
+  loadExposure(); startListeners();
+}
+
+async function loadExposure(){
+  try{
+    const s = await getDoc(doc(db,'game','exposure'));
+    if(s.exists()){
+      exposure = { ...exposure, ...s.data() };
+      document.getElementById('maxDaily').value = exposure.maxDailyPayout;
+      document.getElementById('maxWin').value = exposure.maxWinPerBet;
+      document.getElementById('maxBet').value = exposure.maxBetPerRound;
+      document.getElementById('houseEdge').value = exposure.houseEdge || 3;
+      updateUI();
+    } else {
+      // First time - create the document so player can listen
+      await setDoc(doc(db,'game','exposure'), { ...exposure, updatedAt: Date.now(), updatedBy: 'admin' });
+      updateUI();
+    }
+  }catch(e){ showToast('Firebase error: ' + e.message); }
+}
+
+function updateUI(){
+  const paid = exposure.paidToday || 0;
+  const max = exposure.maxDailyPayout || 2000000;
+  const remaining = Math.max(0, max - paid);
+  const pct = Math.min(100, (paid / max) * 100);
+  document.getElementById('statPaid').textContent = '₦' + paid.toLocaleString();
+  document.getElementById('statLimit').textContent = '₦' + max.toLocaleString();
+  document.getElementById('statRemaining').textContent = '₦' + remaining.toLocaleString();
+  document.getElementById('paidBar').style.width = pct + '%';
+  document.getElementById('paidPct').textContent = pct.toFixed(1) + '% of daily limit used';
+  document.getElementById('statusBadge').innerHTML = exposure.paused ? '<span class="badge badge-paused">⏸ PAUSED</span>' : '<span class="badge badge-live">● LIVE</span>';
+  document.getElementById('pauseBtn').textContent = exposure.paused ? '▶️ RESUME GAME' : '⏸️ PAUSE GAME';
+  document.getElementById('pauseBtn').style.background = exposure.paused ? '#00e6a0' : '#ff2d55';
+  document.getElementById('pauseBtn').style.color = exposure.paused ? '#000' : '#fff';
+}
+
+async function logAudit(action, detail){
+  await addDoc(collection(db,'admin_audit'), { action, detail, by: 'admin', createdAt: serverTimestamp() });
+}
+
+window.saveExposure = async function(){
+  const maxDaily = parseInt(document.getElementById('maxDaily').value) || 2000000;
+  const maxWin = parseInt(document.getElementById('maxWin').value) || 500000;
+  const maxBet = parseInt(document.getElementById('maxBet').value) || 100000;
+  const houseEdge = parseFloat(document.getElementById('houseEdge').value) || 3;
+  if(maxWin > maxDaily){ showToast('Max Win cannot be bigger than Daily Limit'); return; }
+  exposure = { ...exposure, maxDailyPayout: maxDaily, maxWinPerBet: maxWin, maxBetPerRound: maxBet, houseEdge, updatedAt: Date.now(), updatedBy: 'admin' };
+  await setDoc(doc(db,'game','exposure'), exposure, { merge: true });
+  await logAudit('SAVE_LIMITS', `Daily ₦${maxDaily} • MaxWin ₦${maxWin} • MaxBet ₦${maxBet} • Edge ${houseEdge}%`);
+  updateUI();
+  showToast('Limits saved — all players updated instantly');
+};
+
+window.togglePause = async function(){
+  exposure.paused = !exposure.paused;
+  await setDoc(doc(db,'game','exposure'), { paused: exposure.paused, updatedAt: Date.now() }, { merge: true });
+  await logAudit(exposure.paused ? 'PAUSE' : 'RESUME', exposure.paused ? 'Admin paused new bets' : 'Admin resumed game');
+  updateUI();
+  showToast(exposure.paused ? 'Game PAUSED — new bets stopped' : 'Game RESUMED');
+};
+
+window.resetDaily = async function(){
+  if(!confirm('Reset Paid Today to ₦0? Do this only at start of new day (8am).')) return;
+  exposure.paidToday = 0;
+  await setDoc(doc(db,'game','exposure'), { paidToday: 0, updatedAt: Date.now() }, { merge: true });
+  await logAudit('RESET_DAILY', 'Paid Today reset to ₦0');
+  updateUI();
+  showToast('Daily paid reset to ₦0');
+};
+
+window.testConnection = async function(){
+  const el = document.getElementById('testResult');
+  el.textContent = 'Testing...';
+  try{
+    await setDoc(doc(db,'game','exposure'), { testPing: Date.now() }, { merge: true });
+    el.style.color = '#00e6a0'; el.textContent = '✅ Connected to Firestore. If player file uses the same projectId, it will receive your limits.';
+  }catch(e){ el.style.color = '#ff5d70'; el.textContent = '❌ Error: ' + e.message; }
+};
+
+function startListeners(){
+  // Listen to own exposure doc (so if you open admin on 2 phones, they stay in sync)
+  onSnapshot(doc(db,'game','exposure'), (s)=>{
+    if(!s.exists()) return;
+    exposure = { ...exposure, ...s.data() };
+    // Update inputs only if user is not typing
+    if(document.activeElement?.id !== 'maxDaily') document.getElementById('maxDaily').value = exposure.maxDailyPayout;
+    if(document.activeElement?.id !== 'maxWin') document.getElementById('maxWin').value = exposure.maxWinPerBet;
+    if(document.activeElement?.id !== 'maxBet') document.getElementById('maxBet').value = exposure.maxBetPerRound;
+    updateUI();
+  });
+  // Live bets
+  onSnapshot(query(collection(db,'bets'), orderBy('createdAt','desc'), limit(20)), (snap)=>{
+    const tbody = document.getElementById('liveBets');
+    let html = ''; let online = 0;
+    snap.forEach(d=>{
+      const b = d.data(); online++;
+      const cls = b.status === 'won' ? 'win' : b.status === 'playing' ? 'playing' : 'lose';
+      const res = b.status === 'won' ? `Won ₦${(b.payout||0).toLocaleString()}` : b.status === 'playing' ? 'Playing...' : 'Lost';
+      const time = b.createdAt?.toDate ? b.createdAt.toDate().toLocaleTimeString() : '';
+      html += `<tr><td>@${b.username||'player'}</td><td>₦${(b.stake||0).toLocaleString()}</td><td class="${cls}">${res}</td><td>${time}</td></tr>`;
+    });
+    tbody.innerHTML = html || '<tr><td colspan="4" style="text-align:center;color:#8a90b0">No bets yet</td></tr>';
+    document.getElementById('statOnline').textContent = online;
+  });
+  // Withdrawals
+  onSnapshot(query(collection(db,'transactions'), orderBy('createdAt','desc'), limit(20)), (snap)=>{
+    const tbody = document.getElementById('wdList');
+    let html = '';
+    snap.forEach(d=>{
+      const t = d.data();
+      if(t.type !== 'withdraw_request' || t.status !== 'pending') return;
+      html += `<tr><td>@${t.username||''}<br><small style="color:#8a90b0">${t.name||''}</small></td><td>₦${(t.amount||0).toLocaleString()}</td><td>${t.bank||''}<br>${t.account||''}</td><td><button style="background:#00e6a0;border:none;padding:6px 10px;border-radius:6px;font-weight:800;cursor:pointer" onclick="approveWd('${d.id}')">Approve</button> <button style="background:#ff2d55;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-weight:800;cursor:pointer" onclick="rejectWd('${d.id}')">Reject</button></td></tr>`;
+    });
+    tbody.innerHTML = html || '<tr><td colspan="4" style="text-align:center;color:#8a90b0">No pending withdrawals</td></tr>';
+  });
+  // Audit log
+  onSnapshot(query(collection(db,'admin_audit'), orderBy('createdAt','desc'), limit(20)), (snap)=>{
+    const el = document.getElementById('auditLog');
+    let html = '';
+    snap.forEach(d=>{
+      const a = d.data();
+      const time = a.createdAt?.toDate ? a.createdAt.toDate().toLocaleString() : '';
+      html += `<div><b>${a.action}</b> — ${a.detail}<br><span>${time}</span></div>`;
+    });
+    el.innerHTML = html || 'No changes yet.';
+  });
+}
+
+window.approveWd = async function(id){
+  if(!confirm('Did you verify this payment in your bank app? Only click Approve after you paid.')) return;
+  await updateDoc(doc(db,'transactions',id), { status: 'approved', approvedAt: Date.now() });
+  await logAudit('APPROVE_WD', 'Approved withdrawal ' + id);
+  showToast('Withdrawal approved');
+};
+window.rejectWd = async function(id){
+  if(!confirm('Reject this withdrawal?')) return;
+  await updateDoc(doc(db,'transactions',id), { status: 'rejected' });
+  await logAudit('REJECT_WD', 'Rejected withdrawal ' + id);
+  showToast('Withdrawal rejected');
+};
+
+function showToast(t){ const el = document.getElementById('toast'); el.textContent = t; el.style.display = 'block'; setTimeout(()=>el.style.display = 'none', 3000); }
+</script>
+</body>
+</html>
