@@ -92,7 +92,6 @@ table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-
 
   <div class="warn">⚠️ <b>Fair Play:</b> Admin can only set limits <b>BEFORE</b> a round starts. It cannot change a crash already flying. Every change is saved in Logs.</div>
 
-  <!-- OVERVIEW -->
   <div id="tab-overview">
     <div class="card">
       <h3>📊 Live Status <span id="statusBadge"><span class="badge badge-live">● LIVE</span></span></h3>
@@ -119,7 +118,6 @@ table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-
     </div>
   </div>
 
-  <!-- USERS -->
   <div id="tab-users" class="hidden">
     <div class="card">
       <h3>👥 All Users <span id="usersCount">0 users</span></h3>
@@ -138,7 +136,6 @@ table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-
     </div>
   </div>
 
-  <!-- TOP USERS -->
   <div id="tab-top" class="hidden">
     <div class="card">
       <h3>🏆 Top Users <span>By Balance</span></h3>
@@ -154,7 +151,6 @@ table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-
     </div>
   </div>
 
-  <!-- BONUS & CAMPAIGNS -->
   <div id="tab-bonus" class="hidden">
     <div class="card">
       <h3>🎁 Give Bonus to One User</h3>
@@ -202,7 +198,6 @@ table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-
     </div>
   </div>
 
-  <!-- EXPOSURE -->
   <div id="tab-exposure" class="hidden">
     <div class="card">
       <h3>🛡️ Exposure Controls <span>Player updates instantly</span></h3>
@@ -220,7 +215,6 @@ table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-
     </div>
   </div>
 
-  <!-- SETTINGS -->
   <div id="tab-settings" class="hidden">
     <div class="card">
       <h3>⚙️ RTP & Fairness</h3>
@@ -257,12 +251,11 @@ table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-
       <div class="switch-row"><div><b>🎁 Welcome Bonus</b></div><div class="switch" id="swBonus" onclick="toggleSwitch('swBonus','bonusEnabled')"></div></div>
       <div class="switch-row"><div><b>🔧 Maintenance</b></div><div class="switch" id="swMaint" onclick="toggleSwitch('swMaint','maintenance')"></div></div>
       <label>Welcome Bonus Amount ₦</label><input id="bonusAmt" type="number" value="0" min="0">
-      <label>Support WhatsApp</label><input id="supportPhone" type="text" value="2340000000000">
+      <label>Support WhatsApp</label><input id="supportPhone" type="text" value="2348000000000">
       <button class="btn btn-green" onclick="saveSettings()">💾 SAVE FEATURES</button>
     </div>
   </div>
 
-  <!-- GAME + FLY PERIODS -->
   <div id="tab-game" class="hidden">
     <div class="card">
       <h3>🎮 Game Timing</h3>
@@ -324,7 +317,6 @@ table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-
     </div>
   </div>
 
-  <!-- MONEY -->
   <div id="tab-money" class="hidden">
     <div class="card">
       <h3>💸 Withdrawal Requests</h3>
@@ -338,7 +330,6 @@ table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-
     </div>
   </div>
 
-  <!-- SUPPORT -->
   <div id="tab-support" class="hidden">
     <div class="card">
       <h3>🛟 Support Settings</h3>
@@ -349,7 +340,6 @@ table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-
     </div>
   </div>
 
-  <!-- LOGS -->
   <div id="tab-logs" class="hidden">
     <div class="card">
       <h3>📋 Audit Log <span>Every admin change</span></h3>
@@ -367,14 +357,22 @@ table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
 import { getFirestore, doc, setDoc, getDoc, collection, query, orderBy, limit, onSnapshot, addDoc, serverTimestamp, updateDoc, getDocs, increment } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
 
-const firebaseConfig = { apiKey: "YOUR_API_KEY", authDomain: "YOUR_PROJECT.firebaseapp.com", projectId: "YOUR_PROJECT", storageBucket: "YOUR_PROJECT.firebasestorage.app", messagingSenderId: "YOUR_SENDER_ID", appId: "YOUR_APP_ID" };
+const firebaseConfig = {
+  apiKey: "AIzaSyCfJWGGerynvstKhWlVlG_H7qQEqIHrJEs",
+  authDomain: "student-sureplug.firebaseapp.com",
+  projectId: "student-sureplug",
+  storageBucket: "student-sureplug.firebasestorage.app",
+  messagingSenderId: "502544373472",
+  appId: "1:502544373472:web:60c757bd3001da617d6285",
+  measurementId: "G-WR05NV588D"
+};
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 const ADMIN_PIN = "1234";
 let failed = 0; let lockUntil = 0;
 let exposure = { maxDailyPayout: 2000000, maxWinPerBet: 500000, maxBetPerRound: 100000, paused: false, paidToday: 0, houseEdge: 3, maxLossPerPlayer: 500000, autoPausePct: 90 };
-let settings = { rtp: 97, houseEdge: 3, minBet: 50, maxBet: 100000, minDeposit: 100, minWithdraw: 500, maxWithdrawDay: 500000, withdrawFee: 0, roundWait: 3, defaultCashout: 2.00, maxCrash: 100, chatEnabled: true, depositEnabled: true, withdrawEnabled: true, bonusEnabled: false, bonusAmt: 0, maintenance: false, planeSpeed: 'normal', soundDefault: 'on', announcement: '', supportPhone: '2340000000000', supportMsg: '', paystackKey: '', paystackSecret: '' };
+let settings = { rtp: 97, houseEdge: 3, minBet: 50, maxBet: 100000, minDeposit: 100, minWithdraw: 500, maxWithdrawDay: 500000, withdrawFee: 0, roundWait: 3, defaultCashout: 2.00, maxCrash: 100, chatEnabled: true, depositEnabled: true, withdrawEnabled: true, bonusEnabled: false, bonusAmt: 0, maintenance: false, planeSpeed: 'normal', soundDefault: 'on', announcement: '', supportPhone: '2348000000000', supportMsg: '', paystackKey: '', paystackSecret: '' };
 let flyPeriods = { low: 35, med: 55, high: 10, lowMax: 1.49, medMax: 10, highMin: 10 };
 let allUsers = []; let topSort = 'balance';
 
@@ -416,7 +414,6 @@ if(sessionStorage.getItem('ssp_admin') === '1'){
   loadExposure(); loadSettings(); loadFlyPeriods(); loadUsers(); loadCampaigns(); startListeners();
 }
 
-// ===== USERS =====
 async function loadUsers(){
   try{
     const snap = await getDocs(query(collection(db,'users'), orderBy('balance','desc'), limit(100)));
@@ -491,7 +488,6 @@ window.blockPlayer = async function(){
   document.getElementById('blockUser').value = '';
 };
 
-// ===== TOP USERS =====
 window.sortTop = function(by){ topSort = by; renderTop(); };
 function renderTop(){
   if(!allUsers.length){ document.getElementById('topList').innerHTML = 'No users yet.'; return; }
@@ -510,7 +506,6 @@ function renderTop(){
   document.getElementById('podium').innerHTML = p.length ? p.map((u,i)=>`<div style="display:inline-block;margin:6px;text-align:center"><div style="font-size:32px">${i===0?'🥇':i===1?'🥈':'🥉'}</div><b>@${u.username}</b><br><span style="color:#059669;font-weight:800">₦${(u.balance||0).toLocaleString()}</span></div>`).join('') : 'No users yet';
 }
 
-// ===== BONUS & CAMPAIGNS =====
 window.giveBonusQuick = async function(id, name){
   const amt = prompt(`Bonus amount for @${name} (₦)?`, '500');
   if(!amt) return;
@@ -605,7 +600,6 @@ async function loadBonusHistory(){
   }catch(e){ document.getElementById('bonusHistory').innerHTML = 'No bonuses yet.'; }
 }
 
-// ===== FLY PERIODS - LOW / MEDIUM / HIGH =====
 window.updateFlyTotal = function(){
   const low = parseInt(document.getElementById('flyLow').value) || 0;
   const med = parseInt(document.getElementById('flyMed').value) || 0;
@@ -667,7 +661,6 @@ async function loadFlyPeriods(){
   }catch(e){}
 }
 
-// ===== EXPOSURE / SETTINGS =====
 async function loadExposure(){
   try{
     const s = await getDoc(doc(db,'game','exposure'));
