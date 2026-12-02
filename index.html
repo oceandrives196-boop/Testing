@@ -6,115 +6,358 @@
 <title>STUDENT SUREPLUG - ADMIN</title>
 <meta name="robots" content="noindex,nofollow">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#0a0f1e;color:#fff;min-height:100vh;padding:12px}
-.wrap{max-width:520px;margin:auto}
-header{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #1e293b;margin-bottom:12px}
-header b{font-size:16px} header b span{color:#00e6a0} header small{display:block;font-size:9px;letter-spacing:2px;color:#ffd700}
-.logout{background:#1a1e35;color:#fff;border:1px solid #333;padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:700}
-.login-box{background:#0d1326;border:2px solid #ffd700;border-radius:14px;padding:24px 16px;text-align:center;margin-top:40px}
-.login-box h1{font-size:22px} .login-box h1 span{color:#00e6a0} .login-box p{font-size:11px;color:#8a90b0;margin:6px 0 16px}
-.login-box input{width:100%;padding:14px;background:#070816;color:#fff;border:1px solid #444;border-radius:10px;text-align:center;font-size:22px;font-weight:800;letter-spacing:8px;margin-bottom:12px;outline:none}
-.login-box button{width:100%;padding:14px;background:#ffd700;border:none;border-radius:10px;font-weight:800;cursor:pointer;font-size:14px}
-.login-box .err{color:#ff5d70;font-size:12px;margin-top:10px;min-height:16px}
-.login-box .hint{font-size:10px;color:#8a90b0;margin-top:12px}
-.card{background:#0d1326;border:1px solid #1e293b;border-radius:12px;padding:12px;margin-bottom:12px}
-.card h3{font-size:13px;margin-bottom:8px;display:flex;justify-content:space-between} .card h3 span{font-size:11px;color:#8a90b0;font-weight:400}
-.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.stat{background:#070816;border:1px solid #222;border-radius:10px;padding:10px} .stat small{font-size:10px;color:#8a90b0;display:block} .stat b{font-size:18px} .stat b.gold{color:#ffd700} .stat b.green{color:#00e6a0} .stat b.red{color:#ff2d55}
-label{font-size:11px;color:#8a90b0;display:block;margin:10px 0 4px}
-input,select{width:100%;padding:11px;background:#070816;color:#fff;border:1px solid #444;border-radius:8px;font-size:14px;outline:none}
-.row{display:flex;gap:8px} .row>*{flex:1}
-.btn{width:100%;padding:13px;border:none;border-radius:10px;font-weight:800;cursor:pointer;margin-top:10px;font-size:13px}
-.btn-gold{background:#ffd700;color:#000} .btn-green{background:#00e6a0;color:#000} .btn-red{background:#ff2d55;color:#fff} .btn-dark{background:#1a1e35;color:#fff;border:1px solid #333}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.progress{height:10px;background:#070816;border:1px solid #222;border-radius:20px;overflow:hidden;margin-top:8px} .progress i{display:block;height:100%;background:linear-gradient(90deg,#00e6a0,#ffd700);transition:.3s}
-table{width:100%;border-collapse:collapse;font-size:11px} th{color:#8a90b0;text-align:left;padding:6px 3px;border-bottom:1px solid #222} td{padding:7px 3px;border-bottom:1px solid #222;vertical-align:top}
-.win{color:#00e6a0;font-weight:800} .lose{color:#ff5d70;font-weight:800} .playing{color:#ffd700;font-weight:700}
-.badge{display:inline-block;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:800} .badge-live{background:#00e6a0;color:#000} .badge-paused{background:#ff2d55;color:#fff} .badge-ok{background:#12162e;color:#00e6a0;border:1px solid #00e6a0}
-.small{font-size:11px;color:#8a90b0;line-height:1.5} .warn{background:#2a0a0a;border:1px solid #ff2d55;border-radius:10px;padding:10px;font-size:11px;line-height:1.5;margin-bottom:12px}
-.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#0a2a20;border:2px solid #ffd700;padding:10px 14px;border-radius:8px;font-size:12px;z-index:200;display:none;max-width:92vw;text-align:center}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Inter,Arial,sans-serif}
+body{background:#f0f7f2;color:#0f2a1a;min-height:100vh;padding:12px}
+.wrap{max-width:600px;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:10px 12px;border-radius:18px;box-shadow:0 4px 20px rgba(0,90,50,.08);margin-bottom:12px;position:sticky;top:10px;z-index:20;border:1px solid #d9f0e3}
+.logo-wrap{display:flex;align-items:center;gap:10px}
+.logo-wrap img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:3px solid #00b87a}
+.logo-wrap b{font-size:16px;line-height:1} .logo-wrap b span{color:#00b87a} .logo-wrap small{display:block;font-size:8px;letter-spacing:2px;color:#f59e0b;font-weight:800;margin-top:3px}
+.logout{background:#f0f7f2;color:#0f2a1a;border:1px solid #d9f0e3;padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:700;font-size:12px}
+.login-box{background:#fff;border-radius:24px;padding:30px 20px;text-align:center;margin-top:50px;box-shadow:0 10px 40px rgba(0,90,50,.12);border:2px solid #00b87a}
+.login-box .logo{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid #00b87a;margin-bottom:10px}
+.login-box h1{font-size:26px} .login-box h1 span{color:#00b87a} .login-box p{font-size:12px;color:#6b7280;margin:6px 0 18px}
+.login-box input{width:100%;padding:16px;background:#f0f7f2;color:#111;border:2px solid #d9f0e3;border-radius:14px;text-align:center;font-size:26px;font-weight:800;letter-spacing:10px;margin-bottom:14px;outline:none}
+.login-box input:focus{border-color:#00b87a}
+.login-box button{width:100%;padding:15px;background:#00b87a;border:none;border-radius:14px;font-weight:800;cursor:pointer;font-size:15px;color:#fff}
+.login-box .err{color:#ef4444;font-size:12px;margin-top:10px;min-height:16px}
+.login-box .hint{font-size:11px;color:#9ca3af;margin-top:14px;line-height:1.5}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px;background:#fff;border-radius:999px;margin-bottom:12px;border:1px solid #d9f0e3;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;border:none;padding:10px 14px;border-radius:999px;cursor:pointer;font-weight:700;font-size:12px;background:transparent;color:#6b7280;white-space:nowrap}
+.tabs button.active{background:#00b87a;color:#fff;box-shadow:0 4px 12px rgba(0,184,122,.3)}
+.card{background:#fff;border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 4px 18px rgba(0,90,50,.06);border:1px solid #e6f4ec}
+.card h3{font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px} .card h3 span{font-size:11px;color:#065f46;font-weight:500;background:#e6f4ec;padding:4px 9px;border-radius:999px}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#f0f7f2;border:1px solid #d9f0e3;border-radius:14px;padding:12px} .stat small{font-size:11px;color:#6b7280;display:block} .stat b{font-size:20px} .stat b.gold{color:#d97706} .stat b.green{color:#059669} .stat b.red{color:#ef4444}
+label{font-size:12px;color:#065f46;display:block;margin:12px 0 6px;font-weight:700}
+input,select,textarea{width:100%;padding:12px;background:#f9fdfa;color:#111;border:1.5px solid #d9f0e3;border-radius:12px;font-size:14px;outline:none}
+input:focus,select:focus{border-color:#00b87a;background:#fff}
+.row{display:flex;gap:10px} .row>*{flex:1}
+.btn{width:100%;padding:14px;border:none;border-radius:14px;font-weight:800;cursor:pointer;margin-top:12px;font-size:13px}
+.btn-green{background:#00b87a;color:#fff} .btn-gold{background:#f59e0b;color:#000} .btn-red{background:#ef4444;color:#fff} .btn-dark{background:#0f2a1a;color:#fff} .btn-white{background:#fff;color:#0f2a1a;border:1.5px solid #d9f0e3}
+.btn-small{padding:7px 10px;border-radius:8px;font-size:11px;width:auto;margin:0;border:none;font-weight:800;cursor:pointer}
+.progress{height:10px;background:#e6f4ec;border-radius:20px;overflow:hidden;margin-top:10px} .progress i{display:block;height:100%;background:linear-gradient(90deg,#00b87a,#f59e0b);border-radius:20px;transition:.3s}
+table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-align:left;padding:8px 4px;border-bottom:1px solid #e6f4ec} td{padding:9px 4px;border-bottom:1px solid #f9fdfa;vertical-align:top}
+.win{color:#059669;font-weight:800} .lose{color:#ef4444;font-weight:800} .playing{color:#d97706;font-weight:700}
+.badge{display:inline-block;padding:5px 10px;border-radius:999px;font-size:11px;font-weight:800} .badge-live{background:#d1fae5;color:#065f46} .badge-paused{background:#fee2e2;color:#991b1b} .badge-suspended{background:#fee2e2;color:#991b1b} .badge-active{background:#d1fae5;color:#065f46} .badge-top{background:#fef3c7;color:#92400e;border:1px solid #fde68a}
+.small{font-size:12px;color:#6b7280;line-height:1.6} .warn{background:#fffbeb;border:1px solid #fde68a;border-radius:16px;padding:12px;font-size:12px;line-height:1.6;margin-bottom:12px;color:#92400e}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#0f2a1a;color:#fff;padding:12px 16px;border-radius:999px;font-size:12px;z-index:200;display:none;max-width:92vw;text-align:center}
 .hidden{display:none!important}
-.log{font-size:11px;line-height:1.6} .log div{border-bottom:1px solid #1a1e35;padding:6px 0} .log span{color:#8a90b0}
+.log{font-size:12px;line-height:1.6} .log div{border-bottom:1px solid #e6f4ec;padding:8px 0} .log span{color:#9ca3af}
+.rtp-pill{background:#e6f4ec;border:1px solid #a7f3d0;color:#065f46;padding:10px;border-radius:12px;font-size:12px;font-weight:700;margin-top:6px;text-align:center}
+.switch-row{display:flex;justify-content:space-between;align-items:center;background:#f0f7f2;border:1px solid #d9f0e3;border-radius:12px;padding:11px 12px;margin-top:10px}
+.switch-row b{font-size:13px} .switch-row small{display:block;font-size:11px;color:#6b7280;font-weight:400}
+.switch{width:46px;height:26px;background:#d1d5db;border-radius:999px;position:relative;cursor:pointer;flex-shrink:0} .switch:after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%;transition:.2s} .switch.on{background:#00b87a} .switch.on:after{left:23px}
+.user-card{background:#f9fdfa;border:1px solid #e6f4ec;border-radius:14px;padding:12px;margin-bottom:8px}
+.user-card b{font-size:14px} .user-card small{color:#6b7280;font-size:11px}
+.campaign{background:#f0f7f2;border:1px solid #d9f0e3;border-radius:14px;padding:12px;margin-bottom:8px}
+.campaign b{font-size:14px} .campaign-active{border-color:#00b87a;background:#e6f4ec}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<!-- LOGIN - PIN ONLY, NO EMAIL -->
 <div id="loginBox" class="login-box">
+  <img src="https://i.postimg.cc/Z5WYYdkD/99b1678e-7e94-4c16-b49f-b79714398e21.jpg" class="logo">
   <h1>STUDENT <span>SUREPLUG</span></h1>
-  <p>ADMIN DASHBOARD • PRIVATE</p>
+  <p>ADMIN DASHBOARD • GREEN & WHITE • PRIVATE</p>
   <input id="pinInput" type="password" inputmode="numeric" placeholder="••••" maxlength="6" autocomplete="off">
-  <button onclick="checkPin()">LOGIN</button>
+  <button onclick="checkPin()">Login to Dashboard →</button>
   <div class="err" id="pinMsg"></div>
-  <div class="hint">Enter admin PIN. Do not share this page URL.<br>After 3 wrong tries, wait 30 seconds.</div>
+  <div class="hint">Admin PIN is <b>1234</b><br>Do not share this page URL with players.</div>
 </div>
 
-<!-- ADMIN MAIN -->
 <div id="adminMain" class="hidden">
-  <header>
-    <div><b>STUDENT <span>SUREPLUG</span></b><small>ADMIN DASHBOARD</small></div>
+  <div class="topbar">
+    <div class="logo-wrap">
+      <img src="https://i.postimg.cc/Z5WYYdkD/99b1678e-7e94-4c16-b49f-b79714398e21.jpg">
+      <div><b>STUDENT <span>SUREPLUG</span></b><small>ADMIN DASHBOARD</small></div>
+    </div>
     <button class="logout" onclick="adminLogout()">Logout</button>
-  </header>
+  </div>
 
-  <div class="warn">⚠️ <b>Do not use this to rig rounds.</b> This admin can only set limits BEFORE a round starts and pause NEW bets. It cannot change a crash that already started. Every change is saved in the Audit Log below.</div>
+  <div class="tabs">
+    <button class="active" onclick="showTab('overview',this)">🏠 Overview</button>
+    <button onclick="showTab('users',this)">👥 Users</button>
+    <button onclick="showTab('top',this)">🏆 Top Users</button>
+    <button onclick="showTab('bonus',this)">🎁 Bonus & Campaigns</button>
+    <button onclick="showTab('exposure',this)">🛡️ Exposure</button>
+    <button onclick="showTab('settings',this)">⚙️ Settings</button>
+    <button onclick="showTab('game',this)">🎮 Game</button>
+    <button onclick="showTab('money',this)">💰 Money</button>
+    <button onclick="showTab('support',this)">🛟 Support</button>
+    <button onclick="showTab('logs',this)">📋 Logs</button>
+  </div>
 
-  <div class="card">
-    <h3>📊 Live Status <span id="statusBadge"><span class="badge badge-live">● LIVE</span></span></h3>
-    <div class="stat-grid">
-      <div class="stat"><small>Paid Today</small><b class="gold" id="statPaid">₦0</b></div>
-      <div class="stat"><small>Daily Limit</small><b id="statLimit">₦2,000,000</b></div>
-      <div class="stat"><small>Remaining Today</small><b class="green" id="statRemaining">₦2,000,000</b></div>
-      <div class="stat"><small>Players Online (bets)</small><b id="statOnline">0</b></div>
+  <div class="warn">⚠️ <b>Fair Play:</b> Admin can only set limits <b>BEFORE</b> a round starts. It cannot change a crash already flying. Every change is saved in Logs.</div>
+
+  <!-- OVERVIEW -->
+  <div id="tab-overview">
+    <div class="card">
+      <h3>📊 Live Status <span id="statusBadge"><span class="badge badge-live">● LIVE</span></span></h3>
+      <div class="stat-grid">
+        <div class="stat"><small>Paid Today</small><b class="gold" id="statPaid">₦0</b></div>
+        <div class="stat"><small>Daily Limit</small><b id="statLimit">₦2,000,000</b></div>
+        <div class="stat"><small>Remaining Today</small><b class="green" id="statRemaining">₦2,000,000</b></div>
+        <div class="stat"><small>Total Users</small><b id="statTotalUsers">0</b></div>
+      </div>
+      <div class="stat-grid" style="margin-top:10px">
+        <div class="stat"><small>Suspended Users</small><b class="red" id="statSuspended">0</b></div>
+        <div class="stat"><small>Live Bets</small><b id="statOnline">0</b></div>
+      </div>
+      <div class="progress"><i id="paidBar" style="width:0%"></i></div>
+      <p class="small" id="paidPct" style="margin-top:8px">0% of daily limit used</p>
+      <div class="row">
+        <button class="btn btn-red" id="pauseBtn" onclick="togglePause()">⏸️ PAUSE GAME</button>
+        <button class="btn btn-white" onclick="resetDaily()">🔄 RESET DAILY</button>
+      </div>
     </div>
-    <div class="progress"><i id="paidBar" style="width:0%"></i></div>
-    <p class="small" id="paidPct" style="margin-top:6px">0% of daily limit used</p>
-  </div>
-
-  <div class="card">
-    <h3>🛡️ Exposure Controls <span>Player updates instantly</span></h3>
-    <label>Max Daily Payout (Total wins per day)</label>
-    <input id="maxDaily" type="number" value="2000000" min="10000" step="10000">
-    <div class="row">
-      <div><label>Max Win Per Bet</label><input id="maxWin" type="number" value="500000" min="1000"></div>
-      <div><label>Max Bet Per Round</label><input id="maxBet" type="number" value="100000" min="50"></div>
+    <div class="card">
+      <h3>👥 Live Bets — Real Players</h3>
+      <table><thead><tr><th>Player</th><th>Stake</th><th>Result</th><th>Time</th></tr></thead><tbody id="liveBets"><tr><td colspan="4" style="text-align:center;color:#9ca3af">No bets yet</td></tr></tbody></table>
     </div>
-    <label>House Edge % (Fixed — do not change after launch)</label>
-    <input id="houseEdge" type="number" value="3" min="1" max="10" step="0.5">
-    <button class="btn btn-gold" onclick="saveExposure()">💾 SAVE LIMITS — APPLY TO ALL PLAYERS</button>
-    <p class="small" style="margin-top:8px">Saved to <b style="color:#fff">game/exposure</b>. Player file listens to this document.</p>
-    <div class="row">
-      <button class="btn btn-red" id="pauseBtn" onclick="togglePause()">⏸️ PAUSE GAME</button>
-      <button class="btn btn-green" onclick="resetDaily()">🔄 RESET DAILY PAID TO ₦0</button>
+  </div>
+
+  <!-- USERS -->
+  <div id="tab-users" class="hidden">
+    <div class="card">
+      <h3>👥 All Users <span id="usersCount">0 users</span></h3>
+      <input id="userSearch" placeholder="🔍 Search by username or email..." oninput="filterUsers()" style="margin-bottom:10px">
+      <div class="row">
+        <select id="userFilter" onchange="filterUsers()"><option value="all">All Users</option><option value="active">Active Only</option><option value="suspended">Suspended Only</option><option value="rich">Balance > ₦10,000</option></select>
+      </div>
+      <div id="usersList" style="margin-top:12px">Loading users...</div>
     </div>
-    <p class="small">PAUSE stops NEW bets only. A round already flying finishes normally. RESET is for new day at 8am.</p>
+    <div class="card">
+      <h3>🚫 Quick Suspend by Username</h3>
+      <label>Player Username</label>
+      <input id="blockUser" type="text" placeholder="@username">
+      <button class="btn btn-red" onclick="blockPlayer()">🚫 SUSPEND PLAYER</button>
+      <p class="small">Suspended player cannot bet, deposit, or chat. They can still login to see "Account Suspended".</p>
+    </div>
   </div>
 
-  <div class="card">
-    <h3>👥 Live Bets — Real Players Only</h3>
-    <table><thead><tr><th>Player</th><th>Stake</th><th>Result</th><th>Time</th></tr></thead><tbody id="liveBets"><tr><td colspan="4" style="text-align:center;color:#8a90b0">No bets yet</td></tr></tbody></table>
+  <!-- TOP USERS -->
+  <div id="tab-top" class="hidden">
+    <div class="card">
+      <h3>🏆 Top Users <span>By Balance</span></h3>
+      <div class="row">
+        <button class="btn btn-white" style="margin:0" onclick="sortTop('balance')">💰 By Balance</button>
+        <button class="btn btn-white" style="margin:0" onclick="sortTop('winnings')">🏆 By Winnings</button>
+      </div>
+      <div id="topList" style="margin-top:12px">Loading...</div>
+    </div>
+    <div class="card">
+      <h3>📈 Top 3 Podium</h3>
+      <div id="podium" style="text-align:center">Loading...</div>
+    </div>
   </div>
 
-  <div class="card">
-    <h3>💸 Withdrawal Requests <span>Approve manually</span></h3>
-    <table><thead><tr><th>Player</th><th>Amount</th><th>Bank / Acct</th><th>Action</th></tr></thead><tbody id="wdList"><tr><td colspan="4" style="text-align:center;color:#8a90b0">No pending withdrawals</td></tr></tbody></table>
-    <p class="small">Always verify payment in your bank app before clicking Approve. Never approve from screenshot alone.</p>
+  <!-- BONUS & CAMPAIGNS -->
+  <div id="tab-bonus" class="hidden">
+    <div class="card">
+      <h3>🎁 Give Bonus to One User</h3>
+      <label>Username</label>
+      <input id="bonusUser" type="text" placeholder="@username">
+      <label>Bonus Amount ₦</label>
+      <input id="bonusAmount" type="number" value="500" min="10">
+      <label>Reason</label>
+      <select id="bonusReason"><option>Welcome Bonus</option><option>Loyalty Bonus</option><option>Weekend Bonus</option><option>Compensation</option><option>Referral Bonus</option><option>Other</option></select>
+      <button class="btn btn-green" onclick="giveBonusOne()">🎁 SEND BONUS TO USER</button>
+    </div>
+    <div class="card">
+      <h3>🎁 Give Bonus to ALL Users</h3>
+      <label>Amount per user ₦</label>
+      <input id="bonusAllAmount" type="number" value="100" min="10">
+      <label>Campaign Name</label>
+      <input id="bonusAllName" type="text" placeholder="e.g. Weekend Giveaway">
+      <button class="btn btn-gold" onclick="giveBonusAll()">🎁 SEND TO ALL USERS</button>
+      <p class="small">⚠️ This sends to every user. It will show total cost before confirm.</p>
+    </div>
+    <div class="card">
+      <h3>📣 Create Campaign</h3>
+      <label>Campaign Title</label>
+      <input id="campTitle" type="text" placeholder="e.g. Deposit ₦1000 Get ₦200">
+      <label>Description</label>
+      <textarea id="campDesc" rows="2" placeholder="Deposit ₦1000 and get ₦200 bonus automatically..."></textarea>
+      <div class="row">
+        <div><label>Bonus ₦</label><input id="campBonus" type="number" value="200"></div>
+        <div><label>Min Deposit to Qualify ₦</label><input id="campMinDep" type="number" value="1000"></div>
+      </div>
+      <div class="row">
+        <div><label>Start Date</label><input id="campStart" type="date"></div>
+        <div><label>End Date</label><input id="campEnd" type="date"></div>
+      </div>
+      <div class="row">
+        <div><label>Status</label><select id="campStatus"><option value="active">Active</option><option value="paused">Paused</option><option value="ended">Ended</option></select></div>
+        <div><label>Show on Player Game?</label><select id="campShow"><option value="true">Yes — Show Banner</option><option value="false">No — Hidden</option></select></div>
+      </div>
+      <button class="btn btn-green" onclick="createCampaign()">📣 CREATE CAMPAIGN</button>
+      <div id="campaignsList" style="margin-top:12px">Loading campaigns...</div>
+    </div>
+    <div class="card">
+      <h3>📜 Bonus History</h3>
+      <div id="bonusHistory">No bonuses yet.</div>
+    </div>
   </div>
 
-  <div class="card">
-    <h3>📋 Audit Log <span>Every admin change</span></h3>
-    <div class="log" id="auditLog">No changes yet.</div>
+  <!-- EXPOSURE -->
+  <div id="tab-exposure" class="hidden">
+    <div class="card">
+      <h3>🛡️ Exposure Controls <span>Player updates instantly</span></h3>
+      <label>Max Daily Payout</label>
+      <input id="maxDaily" type="number" value="2000000" min="10000" step="10000">
+      <div class="row">
+        <div><label>Max Win Per Bet</label><input id="maxWin" type="number" value="500000" min="1000"></div>
+        <div><label>Max Bet Per Round</label><input id="maxBet" type="number" value="100000" min="50"></div>
+      </div>
+      <label>Max Loss Per Player Per Day (₦)</label>
+      <input id="maxLossPerPlayer" type="number" value="500000" min="1000">
+      <label>Auto-Pause When Paid Reaches %</label>
+      <input id="autoPausePct" type="number" value="90" min="50" max="100">
+      <button class="btn btn-green" onclick="saveExposure()">💾 SAVE EXPOSURE LIMITS</button>
+    </div>
   </div>
 
-  <div class="card">
-    <h3>🧪 Test</h3>
-    <p class="small">To test that player listens to admin: Open player on another phone → Change a limit here → Click SAVE → Player should update in 1-2 seconds without refresh.</p>
-    <button class="btn btn-dark" onclick="testConnection()">🔍 TEST CONNECTION TO PLAYER FILE</button>
-    <p class="small" id="testResult" style="margin-top:8px"></p>
+  <!-- SETTINGS -->
+  <div id="tab-settings" class="hidden">
+    <div class="card">
+      <h3>⚙️ RTP & Fairness</h3>
+      <label>RTP % (90% - 98%)</label>
+      <input id="rtpInput" type="number" value="97" min="90" max="98" step="0.5" oninput="updateRtpLabel()">
+      <div class="rtp-pill" id="rtpLabel">RTP 97% = House Edge 3%</div>
+      <label>House Edge % (Auto)</label>
+      <input id="houseEdgeInput" type="number" value="3" readonly style="background:#e6f4ec">
+      <label>Max Crash Cap</label>
+      <input id="maxCrash" type="number" value="100" min="10" max="1000">
+      <button class="btn btn-green" onclick="saveSettings()">💾 SAVE RTP</button>
+    </div>
+    <div class="card">
+      <h3>💰 Betting Rules</h3>
+      <div class="row">
+        <div><label>Min Bet ₦</label><input id="minBet" type="number" value="50" min="10"></div>
+        <div><label>Max Bet ₦</label><input id="maxBet2" type="number" value="100000" min="50"></div>
+      </div>
+      <div class="row">
+        <div><label>Min Deposit ₦</label><input id="minDeposit" type="number" value="100" min="50"></div>
+        <div><label>Min Withdraw ₦</label><input id="minWithdraw" type="number" value="500" min="100"></div>
+      </div>
+      <div class="row">
+        <div><label>Max Withdraw Per Day ₦</label><input id="maxWithdrawDay" type="number" value="500000"></div>
+        <div><label>Withdraw Fee %</label><input id="withdrawFee" type="number" value="0" min="0" max="10"></div>
+      </div>
+      <button class="btn btn-green" onclick="saveSettings()">💾 SAVE BETTING RULES</button>
+    </div>
+    <div class="card">
+      <h3>🔔 App Features</h3>
+      <div class="switch-row"><div><b>💬 Live Chat</b></div><div class="switch on" id="swChat" onclick="toggleSwitch('swChat','chatEnabled')"></div></div>
+      <div class="switch-row"><div><b>💰 Deposits</b></div><div class="switch on" id="swDep" onclick="toggleSwitch('swDep','depositEnabled')"></div></div>
+      <div class="switch-row"><div><b>💸 Withdrawals</b></div><div class="switch on" id="swWd" onclick="toggleSwitch('swWd','withdrawEnabled')"></div></div>
+      <div class="switch-row"><div><b>🎁 Welcome Bonus</b></div><div class="switch" id="swBonus" onclick="toggleSwitch('swBonus','bonusEnabled')"></div></div>
+      <div class="switch-row"><div><b>🔧 Maintenance</b></div><div class="switch" id="swMaint" onclick="toggleSwitch('swMaint','maintenance')"></div></div>
+      <label>Welcome Bonus Amount ₦</label><input id="bonusAmt" type="number" value="0" min="0">
+      <label>Support WhatsApp</label><input id="supportPhone" type="text" value="2340000000000">
+      <button class="btn btn-green" onclick="saveSettings()">💾 SAVE FEATURES</button>
+    </div>
   </div>
 
-  <p class="small" style="text-align:center;padding:10px">STUDENT SUREPLUG ADMIN • 18+ Only • Keep this URL private • Log out when done</p>
+  <!-- GAME + FLY PERIODS -->
+  <div id="tab-game" class="hidden">
+    <div class="card">
+      <h3>🎮 Game Timing</h3>
+      <div class="row">
+        <div><label>Wait Between Rounds (sec)</label><input id="roundWait" type="number" value="3" min="1" max="10"></div>
+        <div><label>Default Auto Cashout</label><input id="defaultCash" type="number" value="2.00" min="1.1" max="10" step="0.1"></div>
+      </div>
+      <div class="row">
+        <div><label>Plane Speed</label><select id="planeSpeed"><option value="normal">Normal</option><option value="fast">Fast</option><option value="slow">Slow</option></select></div>
+        <div><label>Sound Default</label><select id="soundDefault"><option value="on">ON</option><option value="off">OFF</option></select></div>
+      </div>
+      <label>Announcement Message</label>
+      <textarea id="announcement" rows="2" placeholder="e.g. Weekend Bonus..."></textarea>
+      <button class="btn btn-green" onclick="saveSettings()">💾 SAVE GAME SETTINGS</button>
+    </div>
+
+    <div class="card">
+      <h3>✈️ Fly Period Settings <span>LOW / MEDIUM / HIGH</span></h3>
+      <p class="small">How often the plane flies LOW, MEDIUM, HIGH. Must add up to 100%. Same for everyone. RTP still 97%.</p>
+      <div style="display:flex;gap:8px;margin:12px 0">
+        <button class="btn btn-white" style="margin:0" onclick="setFlyPreset('balanced')">⚖️ Balanced</button>
+        <button class="btn btn-white" style="margin:0" onclick="setFlyPreset('low')">🔴 More LOW</button>
+        <button class="btn btn-white" style="margin:0" onclick="setFlyPreset('high')">🟢 More HIGH</button>
+      </div>
+      <label>🔴 LOW Period — 1.00x to 1.49x — Crashes fast (%)</label>
+      <input id="flyLow" type="number" value="35" min="10" max="70" oninput="updateFlyTotal()">
+      <p class="small" id="lowHint">35% of rounds crash below 1.50x</p>
+      <label>🔵 MEDIUM Period — 1.50x to 10.00x — Normal flight (%)</label>
+      <input id="flyMed" type="number" value="55" min="20" max="80" oninput="updateFlyTotal()">
+      <p class="small" id="medHint">55% of rounds fly to 1.50x - 10x</p>
+      <label>🟢 HIGH Period — 10.00x+ — Flies far, big win (%)</label>
+      <input id="flyHigh" type="number" value="10" min="1" max="30" oninput="updateFlyTotal()">
+      <p class="small" id="highHint">10% of rounds fly above 10x</p>
+      <div class="rtp-pill" id="flyTotal">Total: 100% ✅ — Balanced</div>
+      <label>Max Low Crash (Highest LOW can go)</label>
+      <input id="lowMax" type="number" value="1.49" min="1.10" max="1.99" step="0.01">
+      <label>Max Medium Crash (Highest MEDIUM can go)</label>
+      <input id="medMax" type="number" value="10" min="3" max="20">
+      <label>Min High Crash (Lowest HIGH can go)</label>
+      <input id="highMin" type="number" value="10" min="5" max="20">
+      <button class="btn btn-green" onclick="saveFlySettings()">💾 SAVE FLY PERIODS</button>
+      <p class="small">Saved to <b style="color:#111">game/settings → flyPeriods</b>. Applies to FUTURE rounds only.</p>
+    </div>
+
+    <div class="card">
+      <h3>📊 What Players Will See</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center">
+        <div style="background:#fee2e2;border-radius:12px;padding:10px"><div style="font-size:20px">🔴</div><b id="previewLow">35%</b><br><small>LOW</small></div>
+        <div style="background:#dbeafe;border-radius:12px;padding:10px"><div style="font-size:20px">🔵</div><b id="previewMed">55%</b><br><small>MEDIUM</small></div>
+        <div style="background:#d1fae5;border-radius:12px;padding:10px"><div style="font-size:20px">🟢</div><b id="previewHigh">10%</b><br><small>HIGH</small></div>
+      </div>
+      <p class="small" style="margin-top:8px" id="flyAdvice">Balanced is best for launch. Players get some fast crashes, mostly normal flights, and sometimes a big 10x+ to keep them excited.</p>
+    </div>
+
+    <div class="card">
+      <h3>🧪 Test Connection</h3>
+      <button class="btn btn-dark" onclick="testConnection()">🔍 TEST CONNECTION</button>
+      <p class="small" id="testResult" style="margin-top:8px"></p>
+    </div>
+  </div>
+
+  <!-- MONEY -->
+  <div id="tab-money" class="hidden">
+    <div class="card">
+      <h3>💸 Withdrawal Requests</h3>
+      <table><thead><tr><th>Player</th><th>Amount</th><th>Bank / Acct</th><th>Action</th></tr></thead><tbody id="wdList"><tr><td colspan="4" style="text-align:center;color:#9ca3af">No pending withdrawals</td></tr></tbody></table>
+    </div>
+    <div class="card">
+      <h3>💰 Paystack Settings</h3>
+      <label>Paystack Public Key</label><input id="paystackKey" type="text" placeholder="pk_test_...">
+      <label>Paystack Secret Key</label><input id="paystackSecret" type="password" placeholder="sk_test_...">
+      <button class="btn btn-green" onclick="saveSettings()">💾 SAVE PAYSTACK KEYS</button>
+    </div>
+  </div>
+
+  <!-- SUPPORT -->
+  <div id="tab-support" class="hidden">
+    <div class="card">
+      <h3>🛟 Support Settings</h3>
+      <label>Support Message</label><textarea id="supportMsg" rows="3">Hi! Welcome to Student Sureplug. How can we help you?</textarea>
+      <label>FAQ — How to Withdraw?</label><textarea id="faq1" rows="2">Go to Withdraw, min ₦500, enter bank details. We pay within 24hrs.</textarea>
+      <label>FAQ — What is Max Win?</label><textarea id="faq2" rows="2">Max Win Per Bet is set by admin and shown at top. Same for everyone.</textarea>
+      <button class="btn btn-green" onclick="saveSettings()">💾 SAVE SUPPORT</button>
+    </div>
+  </div>
+
+  <!-- LOGS -->
+  <div id="tab-logs" class="hidden">
+    <div class="card">
+      <h3>📋 Audit Log <span>Every admin change</span></h3>
+      <div class="log" id="auditLog">No changes yet.</div>
+    </div>
+  </div>
+
+  <p class="small" style="text-align:center;padding:10px">STUDENT SUREPLUG ADMIN • GREEN & WHITE • PIN 1234 • 18+ Only</p>
 </div>
 
 </div>
@@ -122,17 +365,32 @@ table{width:100%;border-collapse:collapse;font-size:11px} th{color:#8a90b0;text-
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
-import { getFirestore, doc, setDoc, getDoc, collection, query, orderBy, limit, onSnapshot, addDoc, serverTimestamp, updateDoc } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc, collection, query, orderBy, limit, onSnapshot, addDoc, serverTimestamp, updateDoc, getDocs, increment } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
 
-// TODO: MUST BE SAME AS index.html - same projectId, otherwise they won't connect
 const firebaseConfig = { apiKey: "YOUR_API_KEY", authDomain: "YOUR_PROJECT.firebaseapp.com", projectId: "YOUR_PROJECT", storageBucket: "YOUR_PROJECT.firebasestorage.app", messagingSenderId: "YOUR_SENDER_ID", appId: "YOUR_APP_ID" };
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-// ===== ADMIN PIN - 1234 =====
 const ADMIN_PIN = "1234";
 let failed = 0; let lockUntil = 0;
-let exposure = { maxDailyPayout: 2000000, maxWinPerBet: 500000, maxBetPerRound: 100000, paused: false, paidToday: 0, houseEdge: 3 };
+let exposure = { maxDailyPayout: 2000000, maxWinPerBet: 500000, maxBetPerRound: 100000, paused: false, paidToday: 0, houseEdge: 3, maxLossPerPlayer: 500000, autoPausePct: 90 };
+let settings = { rtp: 97, houseEdge: 3, minBet: 50, maxBet: 100000, minDeposit: 100, minWithdraw: 500, maxWithdrawDay: 500000, withdrawFee: 0, roundWait: 3, defaultCashout: 2.00, maxCrash: 100, chatEnabled: true, depositEnabled: true, withdrawEnabled: true, bonusEnabled: false, bonusAmt: 0, maintenance: false, planeSpeed: 'normal', soundDefault: 'on', announcement: '', supportPhone: '2340000000000', supportMsg: '', paystackKey: '', paystackSecret: '' };
+let flyPeriods = { low: 35, med: 55, high: 10, lowMax: 1.49, medMax: 10, highMin: 10 };
+let allUsers = []; let topSort = 'balance';
+
+window.showTab = function(id, btn){
+  ['overview','users','top','bonus','exposure','settings','game','money','support','logs'].forEach(t=>document.getElementById('tab-'+t).classList.add('hidden'));
+  document.getElementById('tab-'+id).classList.remove('hidden');
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  if(id === 'users' || id === 'top') loadUsers();
+  if(id === 'bonus') loadCampaigns();
+};
+window.toggleSwitch = function(elId, key){
+  const el = document.getElementById(elId);
+  el.classList.toggle('on');
+  settings[key] = el.classList.contains('on');
+};
 
 window.checkPin = function(){
   const now = Date.now();
@@ -143,25 +401,273 @@ window.checkPin = function(){
     document.getElementById('loginBox').classList.add('hidden');
     document.getElementById('adminMain').classList.remove('hidden');
     sessionStorage.setItem('ssp_admin', '1');
-    loadExposure(); startListeners();
+    loadExposure(); loadSettings(); loadFlyPeriods(); loadUsers(); loadCampaigns(); startListeners();
     showToast('Welcome Admin');
   } else {
-    failed++;
-    document.getElementById('pinMsg').textContent = 'Wrong PIN! (' + failed + '/3)';
-    document.getElementById('pinInput').value = '';
+    failed++; document.getElementById('pinMsg').textContent = 'Wrong PIN! (' + failed + '/3)'; document.getElementById('pinInput').value = '';
     if(failed >= 3){ lockUntil = Date.now() + 30000; document.getElementById('pinMsg').textContent = 'Locked for 30 seconds.'; }
   }
 };
 window.adminLogout = function(){ sessionStorage.removeItem('ssp_admin'); location.reload(); };
 document.getElementById('pinInput').addEventListener('keypress', (e)=>{ if(e.key === 'Enter') checkPin(); });
-
-// Auto-login if already logged in this session
 if(sessionStorage.getItem('ssp_admin') === '1'){
   document.getElementById('loginBox').classList.add('hidden');
   document.getElementById('adminMain').classList.remove('hidden');
-  loadExposure(); startListeners();
+  loadExposure(); loadSettings(); loadFlyPeriods(); loadUsers(); loadCampaigns(); startListeners();
 }
 
+// ===== USERS =====
+async function loadUsers(){
+  try{
+    const snap = await getDocs(query(collection(db,'users'), orderBy('balance','desc'), limit(100)));
+    allUsers = [];
+    snap.forEach(d=> allUsers.push({ id: d.id, ...d.data() }));
+    renderUsers(); renderTop();
+    document.getElementById('statTotalUsers').textContent = allUsers.length;
+    const susp = allUsers.filter(u=>u.suspended === true).length;
+    document.getElementById('statSuspended').textContent = susp;
+    document.getElementById('usersCount').textContent = allUsers.length + ' users';
+  }catch(e){ document.getElementById('usersList').textContent = 'Error loading users: ' + e.message; }
+}
+function renderUsers(){
+  const q = (document.getElementById('userSearch').value || '').toLowerCase();
+  const filter = document.getElementById('userFilter').value;
+  let list = allUsers.filter(u=>{
+    const name = (u.username||'').toLowerCase(); const email = (u.email||'').toLowerCase();
+    if(q && !name.includes(q) && !email.includes(q)) return false;
+    if(filter === 'active' && u.suspended) return false;
+    if(filter === 'suspended' && !u.suspended) return false;
+    if(filter === 'rich' && (u.balance||0) <= 10000) return false;
+    return true;
+  });
+  const el = document.getElementById('usersList');
+  if(!list.length){ el.innerHTML = '<p class="small">No users found.</p>'; return; }
+  el.innerHTML = list.map((u,i)=>{
+    const suspended = u.suspended === true;
+    return `<div class="user-card">
+      <div style="display:flex;justify-content:space-between;align-items:start">
+        <div><b>@${u.username||'player'}</b> ${suspended ? '<span class="badge badge-suspended">SUSPENDED</span>' : '<span class="badge badge-active">ACTIVE</span>'}<br><small>${u.email||''} • Joined ${u.createdAt?.toDate ? u.createdAt.toDate().toLocaleDateString() : ''}</small></div>
+        <b style="color:#059669">₦${(u.balance||0).toLocaleString()}</b>
+      </div>
+      <div style="font-size:11px;color:#6b7280;margin:6px 0">Total Winnings: ₦${(u.totalWinnings||0).toLocaleString()} • Total Bets: ${u.totalBets||0} • Total Deposits: ₦${(u.totalDeposits||0).toLocaleString()}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn-small" style="background:#00b87a;color:#fff" onclick="giveBonusQuick('${u.id}','${u.username}')">+ Bonus</button>
+        ${suspended ? `<button class="btn-small" style="background:#00b87a;color:#fff" onclick="unsuspendUser('${u.id}','${u.username}')">✅ Unsuspend</button>` : `<button class="btn-small" style="background:#ef4444;color:#fff" onclick="suspendUser('${u.id}','${u.username}')">🚫 Suspend</button>`}
+        <button class="btn-small" style="background:#f3f4f6;color:#111" onclick="viewUser('${u.id}')">👁 View</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+window.filterUsers = function(){ renderUsers(); };
+window.suspendUser = async function(id, name){
+  if(!confirm(`Suspend @${name}? They cannot bet, deposit or chat until you unsuspend.`)) return;
+  await updateDoc(doc(db,'users',id), { suspended: true, suspendedAt: Date.now(), suspendedBy: 'admin' });
+  await logAudit('SUSPEND_USER', `Suspended @${name} (${id})`);
+  showToast(`@${name} suspended`);
+  loadUsers();
+};
+window.unsuspendUser = async function(id, name){
+  if(!confirm(`Unsuspend @${name}?`)) return;
+  await updateDoc(doc(db,'users',id), { suspended: false, unsuspendedAt: Date.now() });
+  await logAudit('UNSUSPEND_USER', `Unsuspended @${name}`);
+  showToast(`@${name} unsuspended`);
+  loadUsers();
+};
+window.viewUser = function(id){
+  const u = allUsers.find(x=>x.id===id);
+  if(!u) return;
+  alert(`USER DETAILS\n\nUsername: @${u.username}\nEmail: ${u.email}\nBalance: ₦${(u.balance||0).toLocaleString()}\nTotal Winnings: ₦${(u.totalWinnings||0).toLocaleString()}\nTotal Bets: ${u.totalBets||0}\nSuspended: ${u.suspended ? 'YES' : 'NO'}\nID: ${id}`);
+};
+window.blockPlayer = async function(){
+  const u = document.getElementById('blockUser').value.trim().replace('@','');
+  if(!u){ showToast('Type username first'); return; }
+  const found = allUsers.find(x=>(x.username||'').toLowerCase() === u.toLowerCase());
+  if(found){ suspendUser(found.id, found.username); }
+  else {
+    await addDoc(collection(db,'blocked_users'), { username: u, blockedAt: Date.now(), by: 'admin' });
+    await logAudit('BLOCK_PLAYER', 'Blocked @' + u + ' (not in users list yet)');
+    showToast('Player @' + u + ' blocked');
+  }
+  document.getElementById('blockUser').value = '';
+};
+
+// ===== TOP USERS =====
+window.sortTop = function(by){ topSort = by; renderTop(); };
+function renderTop(){
+  if(!allUsers.length){ document.getElementById('topList').innerHTML = 'No users yet.'; return; }
+  let sorted = [...allUsers];
+  if(topSort === 'balance') sorted.sort((a,b)=>(b.balance||0)-(a.balance||0));
+  else sorted.sort((a,b)=>(b.totalWinnings||0)-(a.totalWinnings||0));
+  const top5 = sorted.slice(0,10);
+  document.getElementById('topList').innerHTML = top5.map((u,i)=>{
+    const medal = i===0 ? '🥇' : i===1 ? '🥈' : i===2 ? '🥉' : `#${i+1}`;
+    return `<div class="user-card" style="display:flex;justify-content:space-between;align-items:center">
+      <div><b>${medal} @${u.username||'player'}</b><br><small>${u.email||''}</small></div>
+      <div style="text-align:right"><b style="color:#059669">₦${(u.balance||0).toLocaleString()}</b><br><small>Won ₦${(u.totalWinnings||0).toLocaleString()}</small><br><span class="badge badge-top">TOP ${i+1}</span></div>
+    </div>`;
+  }).join('');
+  const p = sorted.slice(0,3);
+  document.getElementById('podium').innerHTML = p.length ? p.map((u,i)=>`<div style="display:inline-block;margin:6px;text-align:center"><div style="font-size:32px">${i===0?'🥇':i===1?'🥈':'🥉'}</div><b>@${u.username}</b><br><span style="color:#059669;font-weight:800">₦${(u.balance||0).toLocaleString()}</span></div>`).join('') : 'No users yet';
+}
+
+// ===== BONUS & CAMPAIGNS =====
+window.giveBonusQuick = async function(id, name){
+  const amt = prompt(`Bonus amount for @${name} (₦)?`, '500');
+  if(!amt) return;
+  const amount = parseInt(amt);
+  if(!amount || amount < 10){ showToast('Min bonus ₦10'); return; }
+  await updateDoc(doc(db,'users',id), { balance: increment(amount) });
+  await addDoc(collection(db,'bonus_history'), { userId: id, username: name, amount, reason: 'Quick Bonus', by: 'admin', createdAt: serverTimestamp() });
+  await logAudit('BONUS_ONE', `Gave ₦${amount} to @${name}`);
+  showToast(`₦${amount} sent to @${name}`);
+  loadUsers(); loadBonusHistory();
+};
+window.giveBonusOne = async function(){
+  const name = document.getElementById('bonusUser').value.trim().replace('@','');
+  const amount = parseInt(document.getElementById('bonusAmount').value);
+  const reason = document.getElementById('bonusReason').value;
+  if(!name || !amount){ showToast('Enter username + amount'); return; }
+  const found = allUsers.find(u=>(u.username||'').toLowerCase() === name.toLowerCase());
+  if(!found){ showToast('User not found. Check spelling or reload users.'); return; }
+  if(!confirm(`Send ₦${amount} to @${name} for ${reason}?`)) return;
+  await updateDoc(doc(db,'users',found.id), { balance: increment(amount) });
+  await addDoc(collection(db,'bonus_history'), { userId: found.id, username: found.username, amount, reason, by: 'admin', createdAt: serverTimestamp() });
+  await logAudit('BONUS_ONE', `Gave ₦${amount} to @${name} — ${reason}`);
+  showToast(`₦${amount} sent to @${name}`);
+  document.getElementById('bonusUser').value = '';
+  loadUsers(); loadBonusHistory();
+};
+window.giveBonusAll = async function(){
+  const amount = parseInt(document.getElementById('bonusAllAmount').value);
+  const camp = document.getElementById('bonusAllName').value.trim() || 'Giveaway';
+  if(!amount || amount < 10){ showToast('Min ₦10'); return; }
+  if(!confirm(`Send ₦${amount} to ALL ${allUsers.length} users? Total cost: ₦${(amount * allUsers.length).toLocaleString()}`)) return;
+  for(const u of allUsers){
+    await updateDoc(doc(db,'users',u.id), { balance: increment(amount) });
+    await addDoc(collection(db,'bonus_history'), { userId: u.id, username: u.username, amount, reason: camp, by: 'admin', createdAt: serverTimestamp() });
+  }
+  await logAudit('BONUS_ALL', `Gave ₦${amount} to ALL ${allUsers.length} users — ${camp} — Total ₦${(amount*allUsers.length).toLocaleString()}`);
+  showToast(`Bonus sent to all ${allUsers.length} users!`);
+  loadUsers(); loadBonusHistory();
+};
+window.createCampaign = async function(){
+  const title = document.getElementById('campTitle').value.trim();
+  const desc = document.getElementById('campDesc').value.trim();
+  const bonus = parseInt(document.getElementById('campBonus').value) || 0;
+  const minDep = parseInt(document.getElementById('campMinDep').value) || 0;
+  const start = document.getElementById('campStart').value;
+  const end = document.getElementById('campEnd').value;
+  const status = document.getElementById('campStatus').value;
+  const show = document.getElementById('campShow').value === 'true';
+  if(!title){ showToast('Enter campaign title'); return; }
+  await addDoc(collection(db,'campaigns'), { title, desc, bonus, minDeposit: minDep, start, end, status, showOnGame: show, createdAt: serverTimestamp(), by: 'admin' });
+  await logAudit('CREATE_CAMPAIGN', `Campaign: ${title} — Bonus ₦${bonus} — Status ${status}`);
+  showToast('Campaign created!');
+  document.getElementById('campTitle').value = ''; document.getElementById('campDesc').value = '';
+  loadCampaigns();
+};
+async function loadCampaigns(){
+  try{
+    const snap = await getDocs(query(collection(db,'campaigns'), orderBy('createdAt','desc'), limit(20)));
+    let html = '';
+    snap.forEach(d=>{
+      const c = d.data();
+      html += `<div class="campaign ${c.status==='active'?'campaign-active':''}">
+        <div style="display:flex;justify-content:space-between"><b>📣 ${c.title}</b><span class="badge ${c.status==='active'?'badge-active':'badge-suspended'}">${c.status}</span></div>
+        <small>${c.desc||''}<br>Bonus ₦${c.bonus} • Min Deposit ₦${c.minDeposit} • ${c.start||''} to ${c.end||''} • Show: ${c.showOnGame ? 'YES' : 'NO'}</small>
+        <div style="display:flex;gap:6px;margin-top:8px">
+          <button class="btn-small" style="background:#00b87a;color:#fff" onclick="toggleCampaign('${d.id}','${c.status}')">⏸/▶ Toggle</button>
+          <button class="btn-small" style="background:#ef4444;color:#fff" onclick="deleteCampaign('${d.id}')">Delete</button>
+        </div>
+      </div>`;
+    });
+    document.getElementById('campaignsList').innerHTML = html || '<p class="small">No campaigns yet.</p>';
+  }catch(e){ document.getElementById('campaignsList').innerHTML = 'No campaigns yet.'; }
+}
+window.toggleCampaign = async function(id, status){
+  const next = status === 'active' ? 'paused' : 'active';
+  await updateDoc(doc(db,'campaigns',id), { status: next });
+  await logAudit('TOGGLE_CAMPAIGN', `Campaign ${id} → ${next}`);
+  loadCampaigns();
+};
+window.deleteCampaign = async function(id){
+  if(!confirm('Delete this campaign?')) return;
+  await updateDoc(doc(db,'campaigns',id), { status: 'ended' });
+  await logAudit('DELETE_CAMPAIGN', 'Ended campaign ' + id);
+  loadCampaigns();
+};
+async function loadBonusHistory(){
+  try{
+    const snap = await getDocs(query(collection(db,'bonus_history'), orderBy('createdAt','desc'), limit(20)));
+    let html = '';
+    snap.forEach(d=>{ const b = d.data(); const time = b.createdAt?.toDate ? b.createdAt.toDate().toLocaleString() : ''; html += `<div style="border-bottom:1px solid #e6f4ec;padding:8px 0"><b>🎁 ₦${b.amount} → @${b.username}</b> — ${b.reason}<br><span style="color:#9ca3af">${time}</span></div>`; });
+    document.getElementById('bonusHistory').innerHTML = html || 'No bonuses yet.';
+  }catch(e){ document.getElementById('bonusHistory').innerHTML = 'No bonuses yet.'; }
+}
+
+// ===== FLY PERIODS - LOW / MEDIUM / HIGH =====
+window.updateFlyTotal = function(){
+  const low = parseInt(document.getElementById('flyLow').value) || 0;
+  const med = parseInt(document.getElementById('flyMed').value) || 0;
+  const high = parseInt(document.getElementById('flyHigh').value) || 0;
+  const total = low + med + high;
+  const el = document.getElementById('flyTotal');
+  document.getElementById('previewLow').textContent = low + '%';
+  document.getElementById('previewMed').textContent = med + '%';
+  document.getElementById('previewHigh').textContent = high + '%';
+  document.getElementById('lowHint').textContent = low + '% of rounds crash below 1.50x';
+  document.getElementById('medHint').textContent = med + '% of rounds fly to 1.50x - 10x';
+  document.getElementById('highHint').textContent = high + '% of rounds fly above 10x';
+  if(total === 100){
+    el.textContent = `Total: 100% ✅ — Ready to save`;
+    el.style.background = '#e6f4ec'; el.style.color = '#065f46';
+  } else {
+    el.textContent = `Total: ${total}% ❌ — Must be 100% (you are ${total > 100 ? 'over by ' + (total-100) : 'short by ' + (100-total)})`;
+    el.style.background = '#fee2e2'; el.style.color = '#991b1b';
+  }
+  const advice = document.getElementById('flyAdvice');
+  if(low > 50) advice.textContent = '⚠️ Too many LOW crashes — players will say game is scam and leave.';
+  else if(high > 20) advice.textContent = '⚠️ Too many HIGH flights — you will pay out too much and hit Daily Limit fast.';
+  else advice.textContent = 'Balanced is best for launch. Players get some fast crashes, mostly normal flights, and sometimes a big 10x+ to keep them excited.';
+};
+window.setFlyPreset = function(type){
+  if(type === 'balanced'){ document.getElementById('flyLow').value = 35; document.getElementById('flyMed').value = 55; document.getElementById('flyHigh').value = 10; }
+  if(type === 'low'){ document.getElementById('flyLow').value = 50; document.getElementById('flyMed').value = 42; document.getElementById('flyHigh').value = 8; }
+  if(type === 'high'){ document.getElementById('flyLow').value = 25; document.getElementById('flyMed').value = 55; document.getElementById('flyHigh').value = 20; }
+  updateFlyTotal();
+};
+window.saveFlySettings = async function(){
+  const low = parseInt(document.getElementById('flyLow').value) || 0;
+  const med = parseInt(document.getElementById('flyMed').value) || 0;
+  const high = parseInt(document.getElementById('flyHigh').value) || 0;
+  if(low + med + high !== 100){ showToast('LOW + MEDIUM + HIGH must = 100%. Right now it is ' + (low+med+high) + '%'); return; }
+  flyPeriods = {
+    low, med, high,
+    lowMax: parseFloat(document.getElementById('lowMax').value) || 1.49,
+    medMax: parseFloat(document.getElementById('medMax').value) || 10,
+    highMin: parseFloat(document.getElementById('highMin').value) || 10
+  };
+  await setDoc(doc(db,'game','settings'), { flyPeriods, updatedAt: Date.now(), updatedBy: 'admin' }, { merge: true });
+  await logAudit('SAVE_FLY_PERIODS', `LOW ${low}% • MED ${med}% • HIGH ${high}% • LowMax ${flyPeriods.lowMax} • MedMax ${flyPeriods.medMax} • HighMin ${flyPeriods.highMin}`);
+  showToast(`Fly Periods saved — LOW ${low}% • MED ${med}% • HIGH ${high}%`);
+};
+async function loadFlyPeriods(){
+  try{
+    const s = await getDoc(doc(db,'game','settings'));
+    if(s.exists() && s.data().flyPeriods){
+      flyPeriods = { ...flyPeriods, ...s.data().flyPeriods };
+      document.getElementById('flyLow').value = flyPeriods.low;
+      document.getElementById('flyMed').value = flyPeriods.med;
+      document.getElementById('flyHigh').value = flyPeriods.high;
+      document.getElementById('lowMax').value = flyPeriods.lowMax;
+      document.getElementById('medMax').value = flyPeriods.medMax;
+      document.getElementById('highMin').value = flyPeriods.highMin;
+      updateFlyTotal();
+    }
+  }catch(e){}
+}
+
+// ===== EXPOSURE / SETTINGS =====
 async function loadExposure(){
   try{
     const s = await getDoc(doc(db,'game','exposure'));
@@ -170,21 +676,14 @@ async function loadExposure(){
       document.getElementById('maxDaily').value = exposure.maxDailyPayout;
       document.getElementById('maxWin').value = exposure.maxWinPerBet;
       document.getElementById('maxBet').value = exposure.maxBetPerRound;
-      document.getElementById('houseEdge').value = exposure.houseEdge || 3;
+      document.getElementById('maxLossPerPlayer').value = exposure.maxLossPerPlayer || 500000;
+      document.getElementById('autoPausePct').value = exposure.autoPausePct || 90;
       updateUI();
-    } else {
-      // First time - create the document so player can listen
-      await setDoc(doc(db,'game','exposure'), { ...exposure, updatedAt: Date.now(), updatedBy: 'admin' });
-      updateUI();
-    }
+    } else { await setDoc(doc(db,'game','exposure'), { ...exposure, updatedAt: Date.now(), updatedBy: 'admin' }); updateUI(); }
   }catch(e){ showToast('Firebase error: ' + e.message); }
 }
-
 function updateUI(){
-  const paid = exposure.paidToday || 0;
-  const max = exposure.maxDailyPayout || 2000000;
-  const remaining = Math.max(0, max - paid);
-  const pct = Math.min(100, (paid / max) * 100);
+  const paid = exposure.paidToday || 0; const max = exposure.maxDailyPayout || 2000000; const remaining = Math.max(0, max - paid); const pct = Math.min(100, (paid / max) * 100);
   document.getElementById('statPaid').textContent = '₦' + paid.toLocaleString();
   document.getElementById('statLimit').textContent = '₦' + max.toLocaleString();
   document.getElementById('statRemaining').textContent = '₦' + remaining.toLocaleString();
@@ -192,115 +691,110 @@ function updateUI(){
   document.getElementById('paidPct').textContent = pct.toFixed(1) + '% of daily limit used';
   document.getElementById('statusBadge').innerHTML = exposure.paused ? '<span class="badge badge-paused">⏸ PAUSED</span>' : '<span class="badge badge-live">● LIVE</span>';
   document.getElementById('pauseBtn').textContent = exposure.paused ? '▶️ RESUME GAME' : '⏸️ PAUSE GAME';
-  document.getElementById('pauseBtn').style.background = exposure.paused ? '#00e6a0' : '#ff2d55';
-  document.getElementById('pauseBtn').style.color = exposure.paused ? '#000' : '#fff';
+  document.getElementById('pauseBtn').style.background = exposure.paused ? '#00b87a' : '#ef4444';
 }
-
-async function logAudit(action, detail){
-  await addDoc(collection(db,'admin_audit'), { action, detail, by: 'admin', createdAt: serverTimestamp() });
-}
-
+async function logAudit(action, detail){ await addDoc(collection(db,'admin_audit'), { action, detail, by: 'admin', createdAt: serverTimestamp() }); }
 window.saveExposure = async function(){
   const maxDaily = parseInt(document.getElementById('maxDaily').value) || 2000000;
   const maxWin = parseInt(document.getElementById('maxWin').value) || 500000;
   const maxBet = parseInt(document.getElementById('maxBet').value) || 100000;
-  const houseEdge = parseFloat(document.getElementById('houseEdge').value) || 3;
   if(maxWin > maxDaily){ showToast('Max Win cannot be bigger than Daily Limit'); return; }
-  exposure = { ...exposure, maxDailyPayout: maxDaily, maxWinPerBet: maxWin, maxBetPerRound: maxBet, houseEdge, updatedAt: Date.now(), updatedBy: 'admin' };
+  exposure = { ...exposure, maxDailyPayout: maxDaily, maxWinPerBet: maxWin, maxBetPerRound: maxBet, maxLossPerPlayer: parseInt(document.getElementById('maxLossPerPlayer').value) || 500000, autoPausePct: parseInt(document.getElementById('autoPausePct').value) || 90, updatedAt: Date.now(), updatedBy: 'admin' };
   await setDoc(doc(db,'game','exposure'), exposure, { merge: true });
-  await logAudit('SAVE_LIMITS', `Daily ₦${maxDaily} • MaxWin ₦${maxWin} • MaxBet ₦${maxBet} • Edge ${houseEdge}%`);
-  updateUI();
-  showToast('Limits saved — all players updated instantly');
+  await logAudit('SAVE_EXPOSURE', `Daily ₦${maxDaily} • MaxWin ₦${maxWin} • MaxBet ₦${maxBet}`);
+  updateUI(); showToast('Exposure saved');
 };
-
 window.togglePause = async function(){
   exposure.paused = !exposure.paused;
   await setDoc(doc(db,'game','exposure'), { paused: exposure.paused, updatedAt: Date.now() }, { merge: true });
-  await logAudit(exposure.paused ? 'PAUSE' : 'RESUME', exposure.paused ? 'Admin paused new bets' : 'Admin resumed game');
-  updateUI();
-  showToast(exposure.paused ? 'Game PAUSED — new bets stopped' : 'Game RESUMED');
+  await logAudit(exposure.paused ? 'PAUSE' : 'RESUME', exposure.paused ? 'Admin paused' : 'Admin resumed');
+  updateUI(); showToast(exposure.paused ? 'Game PAUSED' : 'Game RESUMED');
 };
-
 window.resetDaily = async function(){
-  if(!confirm('Reset Paid Today to ₦0? Do this only at start of new day (8am).')) return;
+  if(!confirm('Reset Paid Today to ₦0?')) return;
   exposure.paidToday = 0;
   await setDoc(doc(db,'game','exposure'), { paidToday: 0, updatedAt: Date.now() }, { merge: true });
   await logAudit('RESET_DAILY', 'Paid Today reset to ₦0');
-  updateUI();
-  showToast('Daily paid reset to ₦0');
+  updateUI(); showToast('Daily reset');
 };
-
-window.testConnection = async function(){
-  const el = document.getElementById('testResult');
-  el.textContent = 'Testing...';
+window.updateRtpLabel = function(){
+  const rtp = parseFloat(document.getElementById('rtpInput').value) || 97;
+  const edge = (100 - rtp).toFixed(1);
+  document.getElementById('rtpLabel').textContent = `RTP ${rtp}% = House Edge ${edge}% • Players get back ₦${rtp} for every ₦100 bet`;
+  document.getElementById('houseEdgeInput').value = edge;
+};
+window.saveSettings = async function(){
+  const rtp = parseFloat(document.getElementById('rtpInput').value);
+  if(rtp < 90 || rtp > 98){ showToast('RTP must be 90% to 98%'); return; }
+  settings = { ...settings, rtp, houseEdge: 100 - rtp, minBet: parseInt(document.getElementById('minBet').value) || 50, maxBet: parseInt(document.getElementById('maxBet2').value) || 100000, minDeposit: parseInt(document.getElementById('minDeposit').value) || 100, minWithdraw: parseInt(document.getElementById('minWithdraw').value) || 500, maxWithdrawDay: parseInt(document.getElementById('maxWithdrawDay').value) || 500000, withdrawFee: parseFloat(document.getElementById('withdrawFee').value) || 0, roundWait: parseInt(document.getElementById('roundWait').value) || 3, defaultCashout: parseFloat(document.getElementById('defaultCash').value) || 2.00, maxCrash: parseInt(document.getElementById('maxCrash').value) || 100, bonusAmt: parseInt(document.getElementById('bonusAmt').value) || 0, planeSpeed: document.getElementById('planeSpeed').value, soundDefault: document.getElementById('soundDefault').value, announcement: document.getElementById('announcement').value, supportPhone: document.getElementById('supportPhone').value, supportMsg: document.getElementById('supportMsg').value, paystackKey: document.getElementById('paystackKey').value, paystackSecret: document.getElementById('paystackSecret').value, updatedAt: Date.now(), updatedBy: 'admin' };
+  await setDoc(doc(db,'game','settings'), settings, { merge: true });
+  await setDoc(doc(db,'game','exposure'), { houseEdge: settings.houseEdge, maxBetPerRound: settings.maxBet }, { merge: true });
+  await logAudit('SAVE_SETTINGS', `RTP ${rtp}% • Min ₦${settings.minBet} • Max ₦${settings.maxBet}`);
+  showToast(`Settings saved — RTP ${rtp}% live`);
+};
+async function loadSettings(){
   try{
-    await setDoc(doc(db,'game','exposure'), { testPing: Date.now() }, { merge: true });
-    el.style.color = '#00e6a0'; el.textContent = '✅ Connected to Firestore. If player file uses the same projectId, it will receive your limits.';
-  }catch(e){ el.style.color = '#ff5d70'; el.textContent = '❌ Error: ' + e.message; }
+    const s = await getDoc(doc(db,'game','settings'));
+    if(s.exists()){
+      settings = { ...settings, ...s.data() };
+      document.getElementById('rtpInput').value = settings.rtp;
+      document.getElementById('houseEdgeInput').value = settings.houseEdge;
+      document.getElementById('minBet').value = settings.minBet;
+      document.getElementById('maxBet2').value = settings.maxBet;
+      document.getElementById('minDeposit').value = settings.minDeposit;
+      document.getElementById('minWithdraw').value = settings.minWithdraw;
+      document.getElementById('maxWithdrawDay').value = settings.maxWithdrawDay;
+      document.getElementById('withdrawFee').value = settings.withdrawFee;
+      document.getElementById('roundWait').value = settings.roundWait;
+      document.getElementById('defaultCash').value = settings.defaultCashout;
+      document.getElementById('maxCrash').value = settings.maxCrash;
+      document.getElementById('bonusAmt').value = settings.bonusAmt;
+      document.getElementById('supportPhone').value = settings.supportPhone;
+      document.getElementById('supportMsg').value = settings.supportMsg || '';
+      document.getElementById('paystackKey').value = settings.paystackKey || '';
+      document.getElementById('announcement').value = settings.announcement || '';
+      document.getElementById('planeSpeed').value = settings.planeSpeed || 'normal';
+      document.getElementById('soundDefault').value = settings.soundDefault || 'on';
+      document.getElementById('swChat').classList.toggle('on', !!settings.chatEnabled);
+      document.getElementById('swDep').classList.toggle('on', !!settings.depositEnabled);
+      document.getElementById('swWd').classList.toggle('on', !!settings.withdrawEnabled);
+      document.getElementById('swBonus').classList.toggle('on', !!settings.bonusEnabled);
+      document.getElementById('swMaint').classList.toggle('on', !!settings.maintenance);
+      updateRtpLabel();
+    }
+  }catch(e){}
+}
+window.testConnection = async function(){
+  const el = document.getElementById('testResult'); el.textContent = 'Testing...';
+  try{ await setDoc(doc(db,'game','exposure'), { testPing: Date.now() }, { merge: true }); el.style.color = '#059669'; el.textContent = '✅ Connected.'; }
+  catch(e){ el.style.color = '#ef4444'; el.textContent = '❌ Error: ' + e.message; }
 };
-
 function startListeners(){
-  // Listen to own exposure doc (so if you open admin on 2 phones, they stay in sync)
-  onSnapshot(doc(db,'game','exposure'), (s)=>{
-    if(!s.exists()) return;
-    exposure = { ...exposure, ...s.data() };
-    // Update inputs only if user is not typing
-    if(document.activeElement?.id !== 'maxDaily') document.getElementById('maxDaily').value = exposure.maxDailyPayout;
-    if(document.activeElement?.id !== 'maxWin') document.getElementById('maxWin').value = exposure.maxWinPerBet;
-    if(document.activeElement?.id !== 'maxBet') document.getElementById('maxBet').value = exposure.maxBetPerRound;
-    updateUI();
-  });
-  // Live bets
+  onSnapshot(doc(db,'game','exposure'), (s)=>{ if(!s.exists()) return; exposure = { ...exposure, ...s.data() }; updateUI(); });
   onSnapshot(query(collection(db,'bets'), orderBy('createdAt','desc'), limit(20)), (snap)=>{
-    const tbody = document.getElementById('liveBets');
-    let html = ''; let online = 0;
-    snap.forEach(d=>{
-      const b = d.data(); online++;
-      const cls = b.status === 'won' ? 'win' : b.status === 'playing' ? 'playing' : 'lose';
-      const res = b.status === 'won' ? `Won ₦${(b.payout||0).toLocaleString()}` : b.status === 'playing' ? 'Playing...' : 'Lost';
-      const time = b.createdAt?.toDate ? b.createdAt.toDate().toLocaleTimeString() : '';
-      html += `<tr><td>@${b.username||'player'}</td><td>₦${(b.stake||0).toLocaleString()}</td><td class="${cls}">${res}</td><td>${time}</td></tr>`;
-    });
-    tbody.innerHTML = html || '<tr><td colspan="4" style="text-align:center;color:#8a90b0">No bets yet</td></tr>';
+    const tbody = document.getElementById('liveBets'); let html = ''; let online = 0;
+    snap.forEach(d=>{ const b = d.data(); online++; const cls = b.status === 'won' ? 'win' : b.status === 'playing' ? 'playing' : 'lose'; const res = b.status === 'won' ? `Won ₦${(b.payout||0).toLocaleString()}` : b.status === 'playing' ? 'Playing...' : 'Lost'; const time = b.createdAt?.toDate ? b.createdAt.toDate().toLocaleTimeString() : ''; html += `<tr><td>@${b.username||'player'}</td><td>₦${(b.stake||0).toLocaleString()}</td><td class="${cls}">${res}</td><td>${time}</td></tr>`; });
+    tbody.innerHTML = html || '<tr><td colspan="4" style="text-align:center;color:#9ca3af">No bets yet</td></tr>';
     document.getElementById('statOnline').textContent = online;
   });
-  // Withdrawals
   onSnapshot(query(collection(db,'transactions'), orderBy('createdAt','desc'), limit(20)), (snap)=>{
-    const tbody = document.getElementById('wdList');
-    let html = '';
-    snap.forEach(d=>{
-      const t = d.data();
-      if(t.type !== 'withdraw_request' || t.status !== 'pending') return;
-      html += `<tr><td>@${t.username||''}<br><small style="color:#8a90b0">${t.name||''}</small></td><td>₦${(t.amount||0).toLocaleString()}</td><td>${t.bank||''}<br>${t.account||''}</td><td><button style="background:#00e6a0;border:none;padding:6px 10px;border-radius:6px;font-weight:800;cursor:pointer" onclick="approveWd('${d.id}')">Approve</button> <button style="background:#ff2d55;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-weight:800;cursor:pointer" onclick="rejectWd('${d.id}')">Reject</button></td></tr>`;
-    });
-    tbody.innerHTML = html || '<tr><td colspan="4" style="text-align:center;color:#8a90b0">No pending withdrawals</td></tr>';
+    const tbody = document.getElementById('wdList'); let html = '';
+    snap.forEach(d=>{ const t = d.data(); if(t.type !== 'withdraw_request' || t.status !== 'pending') return; html += `<tr><td>@${t.username||''}<br><small style="color:#6b7280">${t.name||''}</small></td><td>₦${(t.amount||0).toLocaleString()}</td><td>${t.bank||''}<br>${t.account||''}</td><td><button style="background:#00b87a;color:#fff;border:none;padding:7px 10px;border-radius:8px;font-weight:800;cursor:pointer" onclick="approveWd('${d.id}')">Approve</button> <button style="background:#ef4444;color:#fff;border:none;padding:7px 10px;border-radius:8px;font-weight:800;cursor:pointer" onclick="rejectWd('${d.id}')">Reject</button></td></tr>`; });
+    tbody.innerHTML = html || '<tr><td colspan="4" style="text-align:center;color:#9ca3af">No pending withdrawals</td></tr>';
   });
-  // Audit log
   onSnapshot(query(collection(db,'admin_audit'), orderBy('createdAt','desc'), limit(20)), (snap)=>{
-    const el = document.getElementById('auditLog');
-    let html = '';
-    snap.forEach(d=>{
-      const a = d.data();
-      const time = a.createdAt?.toDate ? a.createdAt.toDate().toLocaleString() : '';
-      html += `<div><b>${a.action}</b> — ${a.detail}<br><span>${time}</span></div>`;
-    });
+    const el = document.getElementById('auditLog'); let html = '';
+    snap.forEach(d=>{ const a = d.data(); const time = a.createdAt?.toDate ? a.createdAt.toDate().toLocaleString() : ''; html += `<div><b>${a.action}</b> — ${a.detail}<br><span>${time}</span></div>`; });
     el.innerHTML = html || 'No changes yet.';
   });
+  onSnapshot(query(collection(db,'bonus_history'), orderBy('createdAt','desc'), limit(20)), (snap)=>{
+    let html = '';
+    snap.forEach(d=>{ const b = d.data(); const time = b.createdAt?.toDate ? b.createdAt.toDate().toLocaleString() : ''; html += `<div style="border-bottom:1px solid #e6f4ec;padding:8px 0"><b>🎁 ₦${b.amount} → @${b.username}</b> — ${b.reason}<br><span style="color:#9ca3af">${time}</span></div>`; });
+    document.getElementById('bonusHistory').innerHTML = html || 'No bonuses yet.';
+  });
 }
-
-window.approveWd = async function(id){
-  if(!confirm('Did you verify this payment in your bank app? Only click Approve after you paid.')) return;
-  await updateDoc(doc(db,'transactions',id), { status: 'approved', approvedAt: Date.now() });
-  await logAudit('APPROVE_WD', 'Approved withdrawal ' + id);
-  showToast('Withdrawal approved');
-};
-window.rejectWd = async function(id){
-  if(!confirm('Reject this withdrawal?')) return;
-  await updateDoc(doc(db,'transactions',id), { status: 'rejected' });
-  await logAudit('REJECT_WD', 'Rejected withdrawal ' + id);
-  showToast('Withdrawal rejected');
-};
-
+window.approveWd = async function(id){ if(!confirm('Did you verify this payment in your bank app?')) return; await updateDoc(doc(db,'transactions',id), { status: 'approved', approvedAt: Date.now() }); await logAudit('APPROVE_WD', 'Approved ' + id); showToast('Withdrawal approved'); };
+window.rejectWd = async function(id){ if(!confirm('Reject this withdrawal?')) return; await updateDoc(doc(db,'transactions',id), { status: 'rejected' }); await logAudit('REJECT_WD', 'Rejected ' + id); showToast('Withdrawal rejected'); };
 function showToast(t){ const el = document.getElementById('toast'); el.textContent = t; el.style.display = 'block'; setTimeout(()=>el.style.display = 'none', 3000); }
 </script>
 </body>
