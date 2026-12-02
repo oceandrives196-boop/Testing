@@ -57,7 +57,6 @@ table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-
 </head>
 <body>
 <div class="wrap">
-
 <div id="loginBox" class="login-box">
   <img src="https://i.postimg.cc/Z5WYYdkD/99b1678e-7e94-4c16-b49f-b79714398e21.jpg" class="logo">
   <h1>STUDENT <span>SUREPLUG</span></h1>
@@ -67,7 +66,6 @@ table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-
   <div class="err" id="pinMsg"></div>
   <div class="hint">Admin PIN is <b>1234</b><br>Do not share this page URL with players.</div>
 </div>
-
 <div id="adminMain" class="hidden">
   <div class="topbar">
     <div class="logo-wrap">
@@ -76,7 +74,6 @@ table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-
     </div>
     <button class="logout" onclick="adminLogout()">Logout</button>
   </div>
-
   <div class="tabs">
     <button class="active" onclick="showTab('overview',this)">🏠 Overview</button>
     <button onclick="showTab('users',this)">👥 Users</button>
@@ -87,11 +84,10 @@ table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-
     <button onclick="showTab('game',this)">🎮 Game</button>
     <button onclick="showTab('money',this)">💰 Money</button>
     <button onclick="showTab('support',this)">🛟 Support</button>
+    <button onclick="showTab('chat',this)">💬 Chat <span id="chatBadge" style="background:#ef4444;color:#fff;border-radius:999px;padding:2px 7px;font-size:10px;display:none">0</span></button>
     <button onclick="showTab('logs',this)">📋 Logs</button>
   </div>
-
   <div class="warn">⚠️ <b>Fair Play:</b> Admin can only set limits <b>BEFORE</b> a round starts. It cannot change a crash already flying. Every change is saved in Logs.</div>
-
   <div id="tab-overview">
     <div class="card">
       <h3>📊 Live Status <span id="statusBadge"><span class="badge badge-live">● LIVE</span></span></h3>
@@ -117,7 +113,6 @@ table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-
       <table><thead><tr><th>Player</th><th>Stake</th><th>Result</th><th>Time</th></tr></thead><tbody id="liveBets"><tr><td colspan="4" style="text-align:center;color:#9ca3af">No bets yet</td></tr></tbody></table>
     </div>
   </div>
-
   <div id="tab-users" class="hidden">
     <div class="card">
       <h3>👥 All Users <span id="usersCount">0 users</span></h3>
@@ -135,7 +130,6 @@ table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-
       <p class="small">Suspended player cannot bet, deposit, or chat. They can still login to see "Account Suspended".</p>
     </div>
   </div>
-
   <div id="tab-top" class="hidden">
     <div class="card">
       <h3>🏆 Top Users <span>By Balance</span></h3>
@@ -150,7 +144,6 @@ table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-
       <div id="podium" style="text-align:center">Loading...</div>
     </div>
   </div>
-
   <div id="tab-bonus" class="hidden">
     <div class="card">
       <h3>🎁 Give Bonus to One User</h3>
@@ -197,7 +190,6 @@ table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-
       <div id="bonusHistory">No bonuses yet.</div>
     </div>
   </div>
-
   <div id="tab-exposure" class="hidden">
     <div class="card">
       <h3>🛡️ Exposure Controls <span>Player updates instantly</span></h3>
@@ -214,7 +206,6 @@ table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-
       <button class="btn btn-green" onclick="saveExposure()">💾 SAVE EXPOSURE LIMITS</button>
     </div>
   </div>
-
   <div id="tab-settings" class="hidden">
     <div class="card">
       <h3>⚙️ RTP & Fairness</h3>
@@ -255,7 +246,6 @@ table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-
       <button class="btn btn-green" onclick="saveSettings()">💾 SAVE FEATURES</button>
     </div>
   </div>
-
   <div id="tab-game" class="hidden">
     <div class="card">
       <h3>🎮 Game Timing</h3>
@@ -271,7 +261,6 @@ table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-
       <textarea id="announcement" rows="2" placeholder="e.g. Weekend Bonus..."></textarea>
       <button class="btn btn-green" onclick="saveSettings()">💾 SAVE GAME SETTINGS</button>
     </div>
-
     <div class="card">
       <h3>✈️ Fly Period Settings <span>LOW / MEDIUM / HIGH</span></h3>
       <p class="small">How often the plane flies LOW, MEDIUM, HIGH. Must add up to 100%. Same for everyone. RTP still 97%.</p>
@@ -299,7 +288,6 @@ table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-
       <button class="btn btn-green" onclick="saveFlySettings()">💾 SAVE FLY PERIODS</button>
       <p class="small">Saved to <b style="color:#111">game/settings → flyPeriods</b>. Applies to FUTURE rounds only.</p>
     </div>
-
     <div class="card">
       <h3>📊 What Players Will See</h3>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center">
@@ -309,14 +297,12 @@ table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-
       </div>
       <p class="small" style="margin-top:8px" id="flyAdvice">Balanced is best for launch. Players get some fast crashes, mostly normal flights, and sometimes a big 10x+ to keep them excited.</p>
     </div>
-
     <div class="card">
       <h3>🧪 Test Connection</h3>
       <button class="btn btn-dark" onclick="testConnection()">🔍 TEST CONNECTION</button>
       <p class="small" id="testResult" style="margin-top:8px"></p>
     </div>
   </div>
-
   <div id="tab-money" class="hidden">
     <div class="card">
       <h3>💸 Withdrawal Requests</h3>
@@ -329,7 +315,6 @@ table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-
       <button class="btn btn-green" onclick="saveSettings()">💾 SAVE PAYSTACK KEYS</button>
     </div>
   </div>
-
   <div id="tab-support" class="hidden">
     <div class="card">
       <h3>🛟 Support Settings</h3>
@@ -339,24 +324,42 @@ table{width:100%;border-collapse:collapse;font-size:12px} th{color:#6b7280;text-
       <button class="btn btn-green" onclick="saveSettings()">💾 SAVE SUPPORT</button>
     </div>
   </div>
-
+  <div id="tab-chat" class="hidden">
+    <div class="card">
+      <h3>💬 Chat With Users <span id="chatUsersCount">0 chats</span></h3>
+      <p class="small">Click a user to reply. Player sees your reply inside the game instantly. Green = unread from player.</p>
+      <input id="chatSearch" placeholder="🔍 Search username..." oninput="filterChatUsers()" style="margin:10px 0">
+      <div id="chatUserList">No chats yet. When a user messages you, they will appear here.</div>
+    </div>
+    <div class="card" id="chatWindow" style="display:none">
+      <h3>💬 Chatting with <span id="chatWithName">@user</span></h3>
+      <div id="adminChatMsgs" style="height:280px;overflow-y:auto;background:#f9fdfa;border:1px solid #e6f4ec;border-radius:12px;padding:10px;font-size:13px;line-height:1.6"></div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <input id="adminChatInput" placeholder="Type reply to player..." style="flex:1" onkeypress="if(event.key==='Enter') sendAdminReply()">
+        <button class="btn btn-green" style="width:auto;margin:0;padding:12px 18px" onclick="sendAdminReply()">Send →</button>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+        <button class="btn-small" style="background:#e6f4ec" onclick="quickReply('Hi! How can we help you? 👋')">👋 Hi</button>
+        <button class="btn-small" style="background:#e6f4ec" onclick="quickReply('Your withdrawal is being processed. Please wait 24hrs.')">💸 Withdrawal</button>
+        <button class="btn-small" style="background:#e6f4ec" onclick="quickReply('Please send your username + screenshot of the issue.')">📸 Screenshot</button>
+        <button class="btn-small" style="background:#e6f4ec" onclick="quickReply('Your deposit has been confirmed. Check your balance. ✅')">✅ Deposit OK</button>
+      </div>
+      <button class="btn btn-white" onclick="closeChatWindow()">← Back to all chats</button>
+    </div>
+  </div>
   <div id="tab-logs" class="hidden">
     <div class="card">
       <h3>📋 Audit Log <span>Every admin change</span></h3>
       <div class="log" id="auditLog">No changes yet.</div>
     </div>
   </div>
-
   <p class="small" style="text-align:center;padding:10px">STUDENT SUREPLUG ADMIN • GREEN & WHITE • PIN 1234 • 18+ Only</p>
 </div>
-
 </div>
 <div class="toast" id="toast"></div>
-
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-app.js";
 import { getFirestore, doc, setDoc, getDoc, collection, query, orderBy, limit, onSnapshot, addDoc, serverTimestamp, updateDoc, getDocs, increment } from "https://www.gstatic.com/firebasejs/10.0.0/firebase-firestore.js";
-
 const firebaseConfig = {
   apiKey: "AIzaSyCfJWGGerynvstKhWlVlG_H7qQEqIHrJEs",
   authDomain: "student-sureplug.firebaseapp.com",
@@ -368,423 +371,98 @@ const firebaseConfig = {
 };
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-
 const ADMIN_PIN = "1234";
 let failed = 0; let lockUntil = 0;
 let exposure = { maxDailyPayout: 2000000, maxWinPerBet: 500000, maxBetPerRound: 100000, paused: false, paidToday: 0, houseEdge: 3, maxLossPerPlayer: 500000, autoPausePct: 90 };
 let settings = { rtp: 97, houseEdge: 3, minBet: 50, maxBet: 100000, minDeposit: 100, minWithdraw: 500, maxWithdrawDay: 500000, withdrawFee: 0, roundWait: 3, defaultCashout: 2.00, maxCrash: 100, chatEnabled: true, depositEnabled: true, withdrawEnabled: true, bonusEnabled: false, bonusAmt: 0, maintenance: false, planeSpeed: 'normal', soundDefault: 'on', announcement: '', supportPhone: '2348000000000', supportMsg: '', paystackKey: '', paystackSecret: '' };
 let flyPeriods = { low: 35, med: 55, high: 10, lowMax: 1.49, medMax: 10, highMin: 10 };
 let allUsers = []; let topSort = 'balance';
-
+let chatMessages = []; let activeChatUserId = null; let activeChatUsername = '';
 window.showTab = function(id, btn){
-  ['overview','users','top','bonus','exposure','settings','game','money','support','logs'].forEach(t=>document.getElementById('tab-'+t).classList.add('hidden'));
+  ['overview','users','top','bonus','exposure','settings','game','money','support','chat','logs'].forEach(t=>document.getElementById('tab-'+t).classList.add('hidden'));
   document.getElementById('tab-'+id).classList.remove('hidden');
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   if(id === 'users' || id === 'top') loadUsers();
   if(id === 'bonus') loadCampaigns();
 };
-window.toggleSwitch = function(elId, key){
-  const el = document.getElementById(elId);
-  el.classList.toggle('on');
-  settings[key] = el.classList.contains('on');
-};
-
+window.toggleSwitch = function(elId, key){ const el = document.getElementById(elId); el.classList.toggle('on'); settings[key] = el.classList.contains('on'); };
 window.checkPin = function(){
   const now = Date.now();
   if(now < lockUntil){ document.getElementById('pinMsg').textContent = 'Too many tries. Wait 30 seconds.'; return; }
   const pin = document.getElementById('pinInput').value.trim();
-  if(pin === ADMIN_PIN){
-    failed = 0;
-    document.getElementById('loginBox').classList.add('hidden');
-    document.getElementById('adminMain').classList.remove('hidden');
-    sessionStorage.setItem('ssp_admin', '1');
-    loadExposure(); loadSettings(); loadFlyPeriods(); loadUsers(); loadCampaigns(); startListeners();
-    showToast('Welcome Admin');
-  } else {
-    failed++; document.getElementById('pinMsg').textContent = 'Wrong PIN! (' + failed + '/3)'; document.getElementById('pinInput').value = '';
-    if(failed >= 3){ lockUntil = Date.now() + 30000; document.getElementById('pinMsg').textContent = 'Locked for 30 seconds.'; }
-  }
+  if(pin === ADMIN_PIN){ failed = 0; document.getElementById('loginBox').classList.add('hidden'); document.getElementById('adminMain').classList.remove('hidden'); sessionStorage.setItem('ssp_admin', '1'); loadExposure(); loadSettings(); loadFlyPeriods(); loadUsers(); loadCampaigns(); startListeners(); showToast('Welcome Admin'); }
+  else { failed++; document.getElementById('pinMsg').textContent = 'Wrong PIN! (' + failed + '/3)'; document.getElementById('pinInput').value = ''; if(failed >= 3){ lockUntil = Date.now() + 30000; document.getElementById('pinMsg').textContent = 'Locked for 30 seconds.'; } }
 };
 window.adminLogout = function(){ sessionStorage.removeItem('ssp_admin'); location.reload(); };
 document.getElementById('pinInput').addEventListener('keypress', (e)=>{ if(e.key === 'Enter') checkPin(); });
-if(sessionStorage.getItem('ssp_admin') === '1'){
-  document.getElementById('loginBox').classList.add('hidden');
-  document.getElementById('adminMain').classList.remove('hidden');
-  loadExposure(); loadSettings(); loadFlyPeriods(); loadUsers(); loadCampaigns(); startListeners();
-}
-
+if(sessionStorage.getItem('ssp_admin') === '1'){ document.getElementById('loginBox').classList.add('hidden'); document.getElementById('adminMain').classList.remove('hidden'); loadExposure(); loadSettings(); loadFlyPeriods(); loadUsers(); loadCampaigns(); startListeners(); }
 async function loadUsers(){
-  try{
-    const snap = await getDocs(query(collection(db,'users'), orderBy('balance','desc'), limit(100)));
-    allUsers = [];
-    snap.forEach(d=> allUsers.push({ id: d.id, ...d.data() }));
-    renderUsers(); renderTop();
-    document.getElementById('statTotalUsers').textContent = allUsers.length;
-    const susp = allUsers.filter(u=>u.suspended === true).length;
-    document.getElementById('statSuspended').textContent = susp;
-    document.getElementById('usersCount').textContent = allUsers.length + ' users';
-  }catch(e){ document.getElementById('usersList').textContent = 'Error loading users: ' + e.message; }
+  try{ const snap = await getDocs(query(collection(db,'users'), orderBy('balance','desc'), limit(100))); allUsers = []; snap.forEach(d=> allUsers.push({ id: d.id, ...d.data() })); renderUsers(); renderTop(); document.getElementById('statTotalUsers').textContent = allUsers.length; document.getElementById('statSuspended').textContent = allUsers.filter(u=>u.suspended === true).length; document.getElementById('usersCount').textContent = allUsers.length + ' users'; }catch(e){ document.getElementById('usersList').textContent = 'Error loading users: ' + e.message; }
 }
 function renderUsers(){
-  const q = (document.getElementById('userSearch').value || '').toLowerCase();
-  const filter = document.getElementById('userFilter').value;
-  let list = allUsers.filter(u=>{
-    const name = (u.username||'').toLowerCase(); const email = (u.email||'').toLowerCase();
-    if(q && !name.includes(q) && !email.includes(q)) return false;
-    if(filter === 'active' && u.suspended) return false;
-    if(filter === 'suspended' && !u.suspended) return false;
-    if(filter === 'rich' && (u.balance||0) <= 10000) return false;
-    return true;
-  });
-  const el = document.getElementById('usersList');
-  if(!list.length){ el.innerHTML = '<p class="small">No users found.</p>'; return; }
-  el.innerHTML = list.map((u,i)=>{
-    const suspended = u.suspended === true;
-    return `<div class="user-card">
-      <div style="display:flex;justify-content:space-between;align-items:start">
-        <div><b>@${u.username||'player'}</b> ${suspended ? '<span class="badge badge-suspended">SUSPENDED</span>' : '<span class="badge badge-active">ACTIVE</span>'}<br><small>${u.email||''} • Joined ${u.createdAt?.toDate ? u.createdAt.toDate().toLocaleDateString() : ''}</small></div>
-        <b style="color:#059669">₦${(u.balance||0).toLocaleString()}</b>
-      </div>
-      <div style="font-size:11px;color:#6b7280;margin:6px 0">Total Winnings: ₦${(u.totalWinnings||0).toLocaleString()} • Total Bets: ${u.totalBets||0} • Total Deposits: ₦${(u.totalDeposits||0).toLocaleString()}</div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button class="btn-small" style="background:#00b87a;color:#fff" onclick="giveBonusQuick('${u.id}','${u.username}')">+ Bonus</button>
-        ${suspended ? `<button class="btn-small" style="background:#00b87a;color:#fff" onclick="unsuspendUser('${u.id}','${u.username}')">✅ Unsuspend</button>` : `<button class="btn-small" style="background:#ef4444;color:#fff" onclick="suspendUser('${u.id}','${u.username}')">🚫 Suspend</button>`}
-        <button class="btn-small" style="background:#f3f4f6;color:#111" onclick="viewUser('${u.id}')">👁 View</button>
-      </div>
-    </div>`;
-  }).join('');
+  const q = (document.getElementById('userSearch').value || '').toLowerCase(); const filter = document.getElementById('userFilter').value;
+  let list = allUsers.filter(u=>{ const name = (u.username||'').toLowerCase(); const email = (u.email||'').toLowerCase(); if(q && !name.includes(q) && !email.includes(q)) return false; if(filter === 'active' && u.suspended) return false; if(filter === 'suspended' && !u.suspended) return false; if(filter === 'rich' && (u.balance||0) <= 10000) return false; return true; });
+  const el = document.getElementById('usersList'); if(!list.length){ el.innerHTML = '<p class="small">No users found.</p>'; return; }
+  el.innerHTML = list.map((u,i)=>{ const suspended = u.suspended === true; return `<div class="user-card"><div style="display:flex;justify-content:space-between;align-items:start"><div><b>@${u.username||'player'}</b> ${suspended ? '<span class="badge badge-suspended">SUSPENDED</span>' : '<span class="badge badge-active">ACTIVE</span>'}<br><small>${u.email||''} • Joined ${u.createdAt?.toDate ? u.createdAt.toDate().toLocaleDateString() : ''}</small></div><b style="color:#059669">₦${(u.balance||0).toLocaleString()}</b></div><div style="font-size:11px;color:#6b7280;margin:6px 0">Total Winnings: ₦${(u.totalWinnings||0).toLocaleString()} • Total Bets: ${u.totalBets||0} • Total Deposits: ₦${(u.totalDeposits||0).toLocaleString()}</div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn-small" style="background:#00b87a;color:#fff" onclick="giveBonusQuick('${u.id}','${u.username}')">+ Bonus</button>${suspended ? `<button class="btn-small" style="background:#00b87a;color:#fff" onclick="unsuspendUser('${u.id}','${u.username}')">✅ Unsuspend</button>` : `<button class="btn-small" style="background:#ef4444;color:#fff" onclick="suspendUser('${u.id}','${u.username}')">🚫 Suspend</button>`}<button class="btn-small" style="background:#f3f4f6;color:#111" onclick="viewUser('${u.id}')">👁 View</button></div></div>`; }).join('');
 }
 window.filterUsers = function(){ renderUsers(); };
-window.suspendUser = async function(id, name){
-  if(!confirm(`Suspend @${name}? They cannot bet, deposit or chat until you unsuspend.`)) return;
-  await updateDoc(doc(db,'users',id), { suspended: true, suspendedAt: Date.now(), suspendedBy: 'admin' });
-  await logAudit('SUSPEND_USER', `Suspended @${name} (${id})`);
-  showToast(`@${name} suspended`);
-  loadUsers();
-};
-window.unsuspendUser = async function(id, name){
-  if(!confirm(`Unsuspend @${name}?`)) return;
-  await updateDoc(doc(db,'users',id), { suspended: false, unsuspendedAt: Date.now() });
-  await logAudit('UNSUSPEND_USER', `Unsuspended @${name}`);
-  showToast(`@${name} unsuspended`);
-  loadUsers();
-};
-window.viewUser = function(id){
-  const u = allUsers.find(x=>x.id===id);
-  if(!u) return;
-  alert(`USER DETAILS\n\nUsername: @${u.username}\nEmail: ${u.email}\nBalance: ₦${(u.balance||0).toLocaleString()}\nTotal Winnings: ₦${(u.totalWinnings||0).toLocaleString()}\nTotal Bets: ${u.totalBets||0}\nSuspended: ${u.suspended ? 'YES' : 'NO'}\nID: ${id}`);
-};
-window.blockPlayer = async function(){
-  const u = document.getElementById('blockUser').value.trim().replace('@','');
-  if(!u){ showToast('Type username first'); return; }
-  const found = allUsers.find(x=>(x.username||'').toLowerCase() === u.toLowerCase());
-  if(found){ suspendUser(found.id, found.username); }
-  else {
-    await addDoc(collection(db,'blocked_users'), { username: u, blockedAt: Date.now(), by: 'admin' });
-    await logAudit('BLOCK_PLAYER', 'Blocked @' + u + ' (not in users list yet)');
-    showToast('Player @' + u + ' blocked');
-  }
-  document.getElementById('blockUser').value = '';
-};
-
+window.suspendUser = async function(id, name){ if(!confirm(`Suspend @${name}?`)) return; await updateDoc(doc(db,'users',id), { suspended: true, suspendedAt: Date.now(), suspendedBy: 'admin' }); await logAudit('SUSPEND_USER', `Suspended @${name} (${id})`); showToast(`@${name} suspended`); loadUsers(); };
+window.unsuspendUser = async function(id, name){ if(!confirm(`Unsuspend @${name}?`)) return; await updateDoc(doc(db,'users',id), { suspended: false, unsuspendedAt: Date.now() }); await logAudit('UNSUSPEND_USER', `Unsuspended @${name}`); showToast(`@${name} unsuspended`); loadUsers(); };
+window.viewUser = function(id){ const u = allUsers.find(x=>x.id===id); if(!u) return; alert(`USER DETAILS\n\nUsername: @${u.username}\nEmail: ${u.email}\nBalance: ₦${(u.balance||0).toLocaleString()}\nTotal Winnings: ₦${(u.totalWinnings||0).toLocaleString()}\nTotal Bets: ${u.totalBets||0}\nSuspended: ${u.suspended ? 'YES' : 'NO'}\nID: ${id}`); };
+window.blockPlayer = async function(){ const u = document.getElementById('blockUser').value.trim().replace('@',''); if(!u){ showToast('Type username first'); return; } const found = allUsers.find(x=>(x.username||'').toLowerCase() === u.toLowerCase()); if(found){ suspendUser(found.id, found.username); } else { await addDoc(collection(db,'blocked_users'), { username: u, blockedAt: Date.now(), by: 'admin' }); await logAudit('BLOCK_PLAYER', 'Blocked @' + u); showToast('Player @' + u + ' blocked'); } document.getElementById('blockUser').value = ''; };
 window.sortTop = function(by){ topSort = by; renderTop(); };
 function renderTop(){
   if(!allUsers.length){ document.getElementById('topList').innerHTML = 'No users yet.'; return; }
-  let sorted = [...allUsers];
-  if(topSort === 'balance') sorted.sort((a,b)=>(b.balance||0)-(a.balance||0));
-  else sorted.sort((a,b)=>(b.totalWinnings||0)-(a.totalWinnings||0));
-  const top5 = sorted.slice(0,10);
-  document.getElementById('topList').innerHTML = top5.map((u,i)=>{
-    const medal = i===0 ? '🥇' : i===1 ? '🥈' : i===2 ? '🥉' : `#${i+1}`;
-    return `<div class="user-card" style="display:flex;justify-content:space-between;align-items:center">
-      <div><b>${medal} @${u.username||'player'}</b><br><small>${u.email||''}</small></div>
-      <div style="text-align:right"><b style="color:#059669">₦${(u.balance||0).toLocaleString()}</b><br><small>Won ₦${(u.totalWinnings||0).toLocaleString()}</small><br><span class="badge badge-top">TOP ${i+1}</span></div>
-    </div>`;
-  }).join('');
-  const p = sorted.slice(0,3);
-  document.getElementById('podium').innerHTML = p.length ? p.map((u,i)=>`<div style="display:inline-block;margin:6px;text-align:center"><div style="font-size:32px">${i===0?'🥇':i===1?'🥈':'🥉'}</div><b>@${u.username}</b><br><span style="color:#059669;font-weight:800">₦${(u.balance||0).toLocaleString()}</span></div>`).join('') : 'No users yet';
+  let sorted = [...allUsers]; if(topSort === 'balance') sorted.sort((a,b)=>(b.balance||0)-(a.balance||0)); else sorted.sort((a,b)=>(b.totalWinnings||0)-(a.totalWinnings||0));
+  document.getElementById('topList').innerHTML = sorted.slice(0,10).map((u,i)=>{ const medal = i===0 ? '🥇' : i===1 ? '🥈' : i===2 ? '🥉' : `#${i+1}`; return `<div class="user-card" style="display:flex;justify-content:space-between;align-items:center"><div><b>${medal} @${u.username||'player'}</b><br><small>${u.email||''}</small></div><div style="text-align:right"><b style="color:#059669">₦${(u.balance||0).toLocaleString()}</b><br><small>Won ₦${(u.totalWinnings||0).toLocaleString()}</small><br><span class="badge badge-top">TOP ${i+1}</span></div></div>`; }).join('');
+  document.getElementById('podium').innerHTML = sorted.slice(0,3).map((u,i)=>`<div style="display:inline-block;margin:6px;text-align:center"><div style="font-size:32px">${i===0?'🥇':i===1?'🥈':'🥉'}</div><b>@${u.username}</b><br><span style="color:#059669;font-weight:800">₦${(u.balance||0).toLocaleString()}</span></div>`).join('');
 }
-
-window.giveBonusQuick = async function(id, name){
-  const amt = prompt(`Bonus amount for @${name} (₦)?`, '500');
-  if(!amt) return;
-  const amount = parseInt(amt);
-  if(!amount || amount < 10){ showToast('Min bonus ₦10'); return; }
-  await updateDoc(doc(db,'users',id), { balance: increment(amount) });
-  await addDoc(collection(db,'bonus_history'), { userId: id, username: name, amount, reason: 'Quick Bonus', by: 'admin', createdAt: serverTimestamp() });
-  await logAudit('BONUS_ONE', `Gave ₦${amount} to @${name}`);
-  showToast(`₦${amount} sent to @${name}`);
-  loadUsers(); loadBonusHistory();
-};
-window.giveBonusOne = async function(){
-  const name = document.getElementById('bonusUser').value.trim().replace('@','');
-  const amount = parseInt(document.getElementById('bonusAmount').value);
-  const reason = document.getElementById('bonusReason').value;
-  if(!name || !amount){ showToast('Enter username + amount'); return; }
-  const found = allUsers.find(u=>(u.username||'').toLowerCase() === name.toLowerCase());
-  if(!found){ showToast('User not found. Check spelling or reload users.'); return; }
-  if(!confirm(`Send ₦${amount} to @${name} for ${reason}?`)) return;
-  await updateDoc(doc(db,'users',found.id), { balance: increment(amount) });
-  await addDoc(collection(db,'bonus_history'), { userId: found.id, username: found.username, amount, reason, by: 'admin', createdAt: serverTimestamp() });
-  await logAudit('BONUS_ONE', `Gave ₦${amount} to @${name} — ${reason}`);
-  showToast(`₦${amount} sent to @${name}`);
-  document.getElementById('bonusUser').value = '';
-  loadUsers(); loadBonusHistory();
-};
-window.giveBonusAll = async function(){
-  const amount = parseInt(document.getElementById('bonusAllAmount').value);
-  const camp = document.getElementById('bonusAllName').value.trim() || 'Giveaway';
-  if(!amount || amount < 10){ showToast('Min ₦10'); return; }
-  if(!confirm(`Send ₦${amount} to ALL ${allUsers.length} users? Total cost: ₦${(amount * allUsers.length).toLocaleString()}`)) return;
-  for(const u of allUsers){
-    await updateDoc(doc(db,'users',u.id), { balance: increment(amount) });
-    await addDoc(collection(db,'bonus_history'), { userId: u.id, username: u.username, amount, reason: camp, by: 'admin', createdAt: serverTimestamp() });
-  }
-  await logAudit('BONUS_ALL', `Gave ₦${amount} to ALL ${allUsers.length} users — ${camp} — Total ₦${(amount*allUsers.length).toLocaleString()}`);
-  showToast(`Bonus sent to all ${allUsers.length} users!`);
-  loadUsers(); loadBonusHistory();
-};
-window.createCampaign = async function(){
-  const title = document.getElementById('campTitle').value.trim();
-  const desc = document.getElementById('campDesc').value.trim();
-  const bonus = parseInt(document.getElementById('campBonus').value) || 0;
-  const minDep = parseInt(document.getElementById('campMinDep').value) || 0;
-  const start = document.getElementById('campStart').value;
-  const end = document.getElementById('campEnd').value;
-  const status = document.getElementById('campStatus').value;
-  const show = document.getElementById('campShow').value === 'true';
-  if(!title){ showToast('Enter campaign title'); return; }
-  await addDoc(collection(db,'campaigns'), { title, desc, bonus, minDeposit: minDep, start, end, status, showOnGame: show, createdAt: serverTimestamp(), by: 'admin' });
-  await logAudit('CREATE_CAMPAIGN', `Campaign: ${title} — Bonus ₦${bonus} — Status ${status}`);
-  showToast('Campaign created!');
-  document.getElementById('campTitle').value = ''; document.getElementById('campDesc').value = '';
-  loadCampaigns();
-};
-async function loadCampaigns(){
-  try{
-    const snap = await getDocs(query(collection(db,'campaigns'), orderBy('createdAt','desc'), limit(20)));
-    let html = '';
-    snap.forEach(d=>{
-      const c = d.data();
-      html += `<div class="campaign ${c.status==='active'?'campaign-active':''}">
-        <div style="display:flex;justify-content:space-between"><b>📣 ${c.title}</b><span class="badge ${c.status==='active'?'badge-active':'badge-suspended'}">${c.status}</span></div>
-        <small>${c.desc||''}<br>Bonus ₦${c.bonus} • Min Deposit ₦${c.minDeposit} • ${c.start||''} to ${c.end||''} • Show: ${c.showOnGame ? 'YES' : 'NO'}</small>
-        <div style="display:flex;gap:6px;margin-top:8px">
-          <button class="btn-small" style="background:#00b87a;color:#fff" onclick="toggleCampaign('${d.id}','${c.status}')">⏸/▶ Toggle</button>
-          <button class="btn-small" style="background:#ef4444;color:#fff" onclick="deleteCampaign('${d.id}')">Delete</button>
-        </div>
-      </div>`;
-    });
-    document.getElementById('campaignsList').innerHTML = html || '<p class="small">No campaigns yet.</p>';
-  }catch(e){ document.getElementById('campaignsList').innerHTML = 'No campaigns yet.'; }
+window.giveBonusQuick = async function(id, name){ const amt = prompt(`Bonus amount for @${name} (₦)?`, '500'); if(!amt) return; const amount = parseInt(amt); if(!amount || amount < 10){ showToast('Min bonus ₦10'); return; } await updateDoc(doc(db,'users',id), { balance: increment(amount) }); await addDoc(collection(db,'bonus_history'), { userId: id, username: name, amount, reason: 'Quick Bonus', by: 'admin', createdAt: serverTimestamp() }); await logAudit('BONUS_ONE', `Gave ₦${amount} to @${name}`); showToast(`₦${amount} sent to @${name}`); loadUsers(); loadBonusHistory(); };
+window.giveBonusOne = async function(){ const name = document.getElementById('bonusUser').value.trim().replace('@',''); const amount = parseInt(document.getElementById('bonusAmount').value); const reason = document.getElementById('bonusReason').value; if(!name || !amount){ showToast('Enter username + amount'); return; } const found = allUsers.find(u=>(u.username||'').toLowerCase() === name.toLowerCase()); if(!found){ showToast('User not found.'); return; } if(!confirm(`Send ₦${amount} to @${name} for ${reason}?`)) return; await updateDoc(doc(db,'users',found.id), { balance: increment(amount) }); await addDoc(collection(db,'bonus_history'), { userId: found.id, username: found.username, amount, reason, by: 'admin', createdAt: serverTimestamp() }); await logAudit('BONUS_ONE', `Gave ₦${amount} to @${name} — ${reason}`); showToast(`₦${amount} sent to @${name}`); document.getElementById('bonusUser').value = ''; loadUsers(); loadBonusHistory(); };
+window.giveBonusAll = async function(){ const amount = parseInt(document.getElementById('bonusAllAmount').value); const camp = document.getElementById('bonusAllName').value.trim() || 'Giveaway'; if(!amount || amount < 10){ showToast('Min ₦10'); return; } if(!confirm(`Send ₦${amount} to ALL ${allUsers.length} users? Total: ₦${(amount * allUsers.length).toLocaleString()}`)) return; for(const u of allUsers){ await updateDoc(doc(db,'users',u.id), { balance: increment(amount) }); await addDoc(collection(db,'bonus_history'), { userId: u.id, username: u.username, amount, reason: camp, by: 'admin', createdAt: serverTimestamp() }); } await logAudit('BONUS_ALL', `Gave ₦${amount} to ALL ${allUsers.length} users — ${camp}`); showToast(`Bonus sent to all!`); loadUsers(); loadBonusHistory(); };
+window.createCampaign = async function(){ const title = document.getElementById('campTitle').value.trim(); const desc = document.getElementById('campDesc').value.trim(); const bonus = parseInt(document.getElementById('campBonus').value) || 0; const minDep = parseInt(document.getElementById('campMinDep').value) || 0; const start = document.getElementById('campStart').value; const end = document.getElementById('campEnd').value; const status = document.getElementById('campStatus').value; const show = document.getElementById('campShow').value === 'true'; if(!title){ showToast('Enter campaign title'); return; } await addDoc(collection(db,'campaigns'), { title, desc, bonus, minDeposit: minDep, start, end, status, showOnGame: show, createdAt: serverTimestamp(), by: 'admin' }); await logAudit('CREATE_CAMPAIGN', `Campaign: ${title} — Bonus ₦${bonus}`); showToast('Campaign created!'); document.getElementById('campTitle').value = ''; document.getElementById('campDesc').value = ''; loadCampaigns(); };
+async function loadCampaigns(){ try{ const snap = await getDocs(query(collection(db,'campaigns'), orderBy('createdAt','desc'), limit(20))); let html = ''; snap.forEach(d=>{ const c = d.data(); html += `<div class="campaign ${c.status==='active'?'campaign-active':''}"><div style="display:flex;justify-content:space-between"><b>📣 ${c.title}</b><span class="badge ${c.status==='active'?'badge-active':'badge-suspended'}">${c.status}</span></div><small>${c.desc||''}<br>Bonus ₦${c.bonus} • Min Deposit ₦${c.minDeposit} • ${c.start||''} to ${c.end||''} • Show: ${c.showOnGame ? 'YES' : 'NO'}</small><div style="display:flex;gap:6px;margin-top:8px"><button class="btn-small" style="background:#00b87a;color:#fff" onclick="toggleCampaign('${d.id}','${c.status}')">⏸/▶ Toggle</button><button class="btn-small" style="background:#ef4444;color:#fff" onclick="deleteCampaign('${d.id}')">Delete</button></div></div>`; }); document.getElementById('campaignsList').innerHTML = html || '<p class="small">No campaigns yet.</p>'; }catch(e){ document.getElementById('campaignsList').innerHTML = 'No campaigns yet.'; } }
+window.toggleCampaign = async function(id, status){ const next = status === 'active' ? 'paused' : 'active'; await updateDoc(doc(db,'campaigns',id), { status: next }); await logAudit('TOGGLE_CAMPAIGN', `Campaign ${id} → ${next}`); loadCampaigns(); };
+window.deleteCampaign = async function(id){ if(!confirm('Delete this campaign?')) return; await updateDoc(doc(db,'campaigns',id), { status: 'ended' }); await logAudit('DELETE_CAMPAIGN', 'Ended campaign ' + id); loadCampaigns(); };
+async function loadBonusHistory(){ try{ const snap = await getDocs(query(collection(db,'bonus_history'), orderBy('createdAt','desc'), limit(20))); let html = ''; snap.forEach(d=>{ const b = d.data(); const time = b.createdAt?.toDate ? b.createdAt.toDate().toLocaleString() : ''; html += `<div style="border-bottom:1px solid #e6f4ec;padding:8px 0"><b>🎁 ₦${b.amount} → @${b.username}</b> — ${b.reason}<br><span style="color:#9ca3af">${time}</span></div>`; }); document.getElementById('bonusHistory').innerHTML = html || 'No bonuses yet.'; }catch(e){ document.getElementById('bonusHistory').innerHTML = 'No bonuses yet.'; } }
+window.updateFlyTotal = function(){ const low = parseInt(document.getElementById('flyLow').value) || 0; const med = parseInt(document.getElementById('flyMed').value) || 0; const high = parseInt(document.getElementById('flyHigh').value) || 0; const total = low + med + high; const el = document.getElementById('flyTotal'); document.getElementById('previewLow').textContent = low + '%'; document.getElementById('previewMed').textContent = med + '%'; document.getElementById('previewHigh').textContent = high + '%'; document.getElementById('lowHint').textContent = low + '% of rounds crash below 1.50x'; document.getElementById('medHint').textContent = med + '% of rounds fly to 1.50x - 10x'; document.getElementById('highHint').textContent = high + '% of rounds fly above 10x'; if(total === 100){ el.textContent = `Total: 100% ✅ — Ready to save`; el.style.background = '#e6f4ec'; el.style.color = '#065f46'; } else { el.textContent = `Total: ${total}% ❌ — Must be 100%`; el.style.background = '#fee2e2'; el.style.color = '#991b1b'; } const advice = document.getElementById('flyAdvice'); if(low > 50) advice.textContent = '⚠️ Too many LOW crashes — players will say game is scam and leave.'; else if(high > 20) advice.textContent = '⚠️ Too many HIGH flights — you will pay out too much.'; else advice.textContent = 'Balanced is best for launch.'; };
+window.setFlyPreset = function(type){ if(type === 'balanced'){ document.getElementById('flyLow').value = 35; document.getElementById('flyMed').value = 55; document.getElementById('flyHigh').value = 10; } if(type === 'low'){ document.getElementById('flyLow').value = 50; document.getElementById('flyMed').value = 42; document.getElementById('flyHigh').value = 8; } if(type === 'high'){ document.getElementById('flyLow').value = 25; document.getElementById('flyMed').value = 55; document.getElementById('flyHigh').value = 20; } updateFlyTotal(); };
+window.saveFlySettings = async function(){ const low = parseInt(document.getElementById('flyLow').value) || 0; const med = parseInt(document.getElementById('flyMed').value) || 0; const high = parseInt(document.getElementById('flyHigh').value) || 0; if(low + med + high !== 100){ showToast('LOW + MEDIUM + HIGH must = 100%'); return; } flyPeriods = { low, med, high, lowMax: parseFloat(document.getElementById('lowMax').value) || 1.49, medMax: parseFloat(document.getElementById('medMax').value) || 10, highMin: parseFloat(document.getElementById('highMin').value) || 10 }; await setDoc(doc(db,'game','settings'), { flyPeriods, updatedAt: Date.now(), updatedBy: 'admin' }, { merge: true }); await logAudit('SAVE_FLY_PERIODS', `LOW ${low}% • MED ${med}% • HIGH ${high}%`); showToast(`Fly Periods saved — LOW ${low}% • MED ${med}% • HIGH ${high}%`); };
+async function loadFlyPeriods(){ try{ const s = await getDoc(doc(db,'game','settings')); if(s.exists() && s.data().flyPeriods){ flyPeriods = { ...flyPeriods, ...s.data().flyPeriods }; document.getElementById('flyLow').value = flyPeriods.low; document.getElementById('flyMed').value = flyPeriods.med; document.getElementById('flyHigh').value = flyPeriods.high; document.getElementById('lowMax').value = flyPeriods.lowMax; document.getElementById('medMax').value = flyPeriods.medMax; document.getElementById('highMin').value = flyPeriods.highMin; updateFlyTotal(); } }catch(e){} }
+// ===== ADMIN <-> USER CHAT =====
+window.filterChatUsers = function(){ renderChatUsers(); };
+function renderChatUsers(){
+  const q = (document.getElementById('chatSearch')?.value || '').toLowerCase(); const usersMap = {};
+  chatMessages.forEach(m=>{ if(!usersMap[m.userId]) usersMap[m.userId] = { userId: m.userId, username: m.username || 'player', lastMsg: m.text, lastTime: m.createdAt, unread: 0 }; usersMap[m.userId].lastMsg = m.text; usersMap[m.userId].lastTime = m.createdAt; if(m.sender === 'user' && !m.readByAdmin) usersMap[m.userId].unread++; });
+  let list = Object.values(usersMap).sort((a,b)=>(b.lastTime?.seconds||0)-(a.lastTime?.seconds||0)); if(q) list = list.filter(u=>u.username.toLowerCase().includes(q));
+  document.getElementById('chatUsersCount').textContent = list.length + ' chats'; const totalUnread = list.reduce((s,u)=>s+u.unread,0); const badge = document.getElementById('chatBadge'); if(totalUnread>0){ badge.style.display='inline'; badge.textContent = totalUnread; } else badge.style.display='none';
+  const el = document.getElementById('chatUserList'); if(!list.length){ el.innerHTML = '<p class="small">No chats yet. When a user messages you, they will appear here.</p>'; return; }
+  el.innerHTML = list.map(u=>{ const time = u.lastTime?.toDate ? u.lastTime.toDate().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) : ''; return `<div onclick="openChat('${u.userId}','${u.username}')" style="display:flex;justify-content:space-between;align-items:center;background:${u.unread>0?'#e6f4ec':'#f9fdfa'};border:1px solid ${u.unread>0?'#00b87a':'#e6f4ec'};border-radius:12px;padding:10px;margin-bottom:8px;cursor:pointer"><div><b>@${u.username}</b><br><small style="color:#6b7280">${(u.lastMsg||'').slice(0,50)}</small></div><div style="text-align:right"><small style="color:#9ca3af">${time}</small><br>${u.unread>0?`<span class="badge" style="background:#ef4444;color:#fff">${u.unread} new</span>`:''}</div></div>`; }).join('');
 }
-window.toggleCampaign = async function(id, status){
-  const next = status === 'active' ? 'paused' : 'active';
-  await updateDoc(doc(db,'campaigns',id), { status: next });
-  await logAudit('TOGGLE_CAMPAIGN', `Campaign ${id} → ${next}`);
-  loadCampaigns();
-};
-window.deleteCampaign = async function(id){
-  if(!confirm('Delete this campaign?')) return;
-  await updateDoc(doc(db,'campaigns',id), { status: 'ended' });
-  await logAudit('DELETE_CAMPAIGN', 'Ended campaign ' + id);
-  loadCampaigns();
-};
-async function loadBonusHistory(){
-  try{
-    const snap = await getDocs(query(collection(db,'bonus_history'), orderBy('createdAt','desc'), limit(20)));
-    let html = '';
-    snap.forEach(d=>{ const b = d.data(); const time = b.createdAt?.toDate ? b.createdAt.toDate().toLocaleString() : ''; html += `<div style="border-bottom:1px solid #e6f4ec;padding:8px 0"><b>🎁 ₦${b.amount} → @${b.username}</b> — ${b.reason}<br><span style="color:#9ca3af">${time}</span></div>`; });
-    document.getElementById('bonusHistory').innerHTML = html || 'No bonuses yet.';
-  }catch(e){ document.getElementById('bonusHistory').innerHTML = 'No bonuses yet.'; }
-}
-
-window.updateFlyTotal = function(){
-  const low = parseInt(document.getElementById('flyLow').value) || 0;
-  const med = parseInt(document.getElementById('flyMed').value) || 0;
-  const high = parseInt(document.getElementById('flyHigh').value) || 0;
-  const total = low + med + high;
-  const el = document.getElementById('flyTotal');
-  document.getElementById('previewLow').textContent = low + '%';
-  document.getElementById('previewMed').textContent = med + '%';
-  document.getElementById('previewHigh').textContent = high + '%';
-  document.getElementById('lowHint').textContent = low + '% of rounds crash below 1.50x';
-  document.getElementById('medHint').textContent = med + '% of rounds fly to 1.50x - 10x';
-  document.getElementById('highHint').textContent = high + '% of rounds fly above 10x';
-  if(total === 100){
-    el.textContent = `Total: 100% ✅ — Ready to save`;
-    el.style.background = '#e6f4ec'; el.style.color = '#065f46';
-  } else {
-    el.textContent = `Total: ${total}% ❌ — Must be 100% (you are ${total > 100 ? 'over by ' + (total-100) : 'short by ' + (100-total)})`;
-    el.style.background = '#fee2e2'; el.style.color = '#991b1b';
-  }
-  const advice = document.getElementById('flyAdvice');
-  if(low > 50) advice.textContent = '⚠️ Too many LOW crashes — players will say game is scam and leave.';
-  else if(high > 20) advice.textContent = '⚠️ Too many HIGH flights — you will pay out too much and hit Daily Limit fast.';
-  else advice.textContent = 'Balanced is best for launch. Players get some fast crashes, mostly normal flights, and sometimes a big 10x+ to keep them excited.';
-};
-window.setFlyPreset = function(type){
-  if(type === 'balanced'){ document.getElementById('flyLow').value = 35; document.getElementById('flyMed').value = 55; document.getElementById('flyHigh').value = 10; }
-  if(type === 'low'){ document.getElementById('flyLow').value = 50; document.getElementById('flyMed').value = 42; document.getElementById('flyHigh').value = 8; }
-  if(type === 'high'){ document.getElementById('flyLow').value = 25; document.getElementById('flyMed').value = 55; document.getElementById('flyHigh').value = 20; }
-  updateFlyTotal();
-};
-window.saveFlySettings = async function(){
-  const low = parseInt(document.getElementById('flyLow').value) || 0;
-  const med = parseInt(document.getElementById('flyMed').value) || 0;
-  const high = parseInt(document.getElementById('flyHigh').value) || 0;
-  if(low + med + high !== 100){ showToast('LOW + MEDIUM + HIGH must = 100%. Right now it is ' + (low+med+high) + '%'); return; }
-  flyPeriods = {
-    low, med, high,
-    lowMax: parseFloat(document.getElementById('lowMax').value) || 1.49,
-    medMax: parseFloat(document.getElementById('medMax').value) || 10,
-    highMin: parseFloat(document.getElementById('highMin').value) || 10
-  };
-  await setDoc(doc(db,'game','settings'), { flyPeriods, updatedAt: Date.now(), updatedBy: 'admin' }, { merge: true });
-  await logAudit('SAVE_FLY_PERIODS', `LOW ${low}% • MED ${med}% • HIGH ${high}% • LowMax ${flyPeriods.lowMax} • MedMax ${flyPeriods.medMax} • HighMin ${flyPeriods.highMin}`);
-  showToast(`Fly Periods saved — LOW ${low}% • MED ${med}% • HIGH ${high}%`);
-};
-async function loadFlyPeriods(){
-  try{
-    const s = await getDoc(doc(db,'game','settings'));
-    if(s.exists() && s.data().flyPeriods){
-      flyPeriods = { ...flyPeriods, ...s.data().flyPeriods };
-      document.getElementById('flyLow').value = flyPeriods.low;
-      document.getElementById('flyMed').value = flyPeriods.med;
-      document.getElementById('flyHigh').value = flyPeriods.high;
-      document.getElementById('lowMax').value = flyPeriods.lowMax;
-      document.getElementById('medMax').value = flyPeriods.medMax;
-      document.getElementById('highMin').value = flyPeriods.highMin;
-      updateFlyTotal();
-    }
-  }catch(e){}
-}
-
-async function loadExposure(){
-  try{
-    const s = await getDoc(doc(db,'game','exposure'));
-    if(s.exists()){
-      exposure = { ...exposure, ...s.data() };
-      document.getElementById('maxDaily').value = exposure.maxDailyPayout;
-      document.getElementById('maxWin').value = exposure.maxWinPerBet;
-      document.getElementById('maxBet').value = exposure.maxBetPerRound;
-      document.getElementById('maxLossPerPlayer').value = exposure.maxLossPerPlayer || 500000;
-      document.getElementById('autoPausePct').value = exposure.autoPausePct || 90;
-      updateUI();
-    } else { await setDoc(doc(db,'game','exposure'), { ...exposure, updatedAt: Date.now(), updatedBy: 'admin' }); updateUI(); }
-  }catch(e){ showToast('Firebase error: ' + e.message); }
-}
-function updateUI(){
-  const paid = exposure.paidToday || 0; const max = exposure.maxDailyPayout || 2000000; const remaining = Math.max(0, max - paid); const pct = Math.min(100, (paid / max) * 100);
-  document.getElementById('statPaid').textContent = '₦' + paid.toLocaleString();
-  document.getElementById('statLimit').textContent = '₦' + max.toLocaleString();
-  document.getElementById('statRemaining').textContent = '₦' + remaining.toLocaleString();
-  document.getElementById('paidBar').style.width = pct + '%';
-  document.getElementById('paidPct').textContent = pct.toFixed(1) + '% of daily limit used';
-  document.getElementById('statusBadge').innerHTML = exposure.paused ? '<span class="badge badge-paused">⏸ PAUSED</span>' : '<span class="badge badge-live">● LIVE</span>';
-  document.getElementById('pauseBtn').textContent = exposure.paused ? '▶️ RESUME GAME' : '⏸️ PAUSE GAME';
-  document.getElementById('pauseBtn').style.background = exposure.paused ? '#00b87a' : '#ef4444';
-}
+window.openChat = async function(userId, username){ activeChatUserId = userId; activeChatUsername = username; document.getElementById('chatWindow').style.display = 'block'; document.getElementById('chatWithName').textContent = '@' + username; renderAdminChat(); const unread = chatMessages.filter(m=>m.userId===userId && m.sender==='user' && !m.readByAdmin); for(const m of unread){ try{ await updateDoc(doc(db,'support_messages', m.id), { readByAdmin: true }); }catch(e){} } document.getElementById('adminChatInput').focus(); };
+window.closeChatWindow = function(){ activeChatUserId = null; document.getElementById('chatWindow').style.display = 'none'; };
+function renderAdminChat(){ if(!activeChatUserId) return; const msgs = chatMessages.filter(m=>m.userId===activeChatUserId).sort((a,b)=>(a.createdAt?.seconds||0)-(b.createdAt?.seconds||0)); const el = document.getElementById('adminChatMsgs'); if(!msgs.length){ el.innerHTML = '<p class="small">No messages yet.</p>'; return; } el.innerHTML = msgs.map(m=>{ const isAdmin = m.sender === 'admin'; const time = m.createdAt?.toDate ? m.createdAt.toDate().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) : ''; return `<div style="margin-bottom:8px;text-align:${isAdmin?'right':'left'}"><div style="display:inline-block;max-width:80%;padding:8px 12px;border-radius:14px;background:${isAdmin?'#00b87a;color:#fff':'#fff;border:1px solid #e6f4ec'}">${m.text}</div><br><small style="color:#9ca3af">${isAdmin?'You • ': '@'+m.username+' • '}${time}</small></div>`; }).join(''); el.scrollTop = el.scrollHeight; }
+window.quickReply = function(text){ document.getElementById('adminChatInput').value = text; };
+window.sendAdminReply = async function(){ const input = document.getElementById('adminChatInput'); const text = input.value.trim(); if(!text || !activeChatUserId){ showToast('Select a user first'); return; } await addDoc(collection(db,'support_messages'), { userId: activeChatUserId, username: activeChatUsername, sender: 'admin', senderName: 'Admin', text, readByAdmin: true, readByUser: false, createdAt: serverTimestamp() }); await logAudit('CHAT_REPLY', `Replied to @${activeChatUsername}: ${text.slice(0,50)}`); input.value = ''; };
+function startChatListener(){ onSnapshot(query(collection(db,'support_messages'), orderBy('createdAt','desc'), limit(200)), (snap)=>{ chatMessages = []; snap.forEach(d=> chatMessages.push({ id: d.id, ...d.data() })); renderChatUsers(); renderAdminChat(); }); }
+async function loadExposure(){ try{ const s = await getDoc(doc(db,'game','exposure')); if(s.exists()){ exposure = { ...exposure, ...s.data() }; document.getElementById('maxDaily').value = exposure.maxDailyPayout; document.getElementById('maxWin').value = exposure.maxWinPerBet; document.getElementById('maxBet').value = exposure.maxBetPerRound; document.getElementById('maxLossPerPlayer').value = exposure.maxLossPerPlayer || 500000; document.getElementById('autoPausePct').value = exposure.autoPausePct || 90; updateUI(); } else { await setDoc(doc(db,'game','exposure'), { ...exposure, updatedAt: Date.now(), updatedBy: 'admin' }); updateUI(); } }catch(e){ showToast('Firebase error: ' + e.message); } }
+function updateUI(){ const paid = exposure.paidToday || 0; const max = exposure.maxDailyPayout || 2000000; const remaining = Math.max(0, max - paid); const pct = Math.min(100, (paid / max) * 100); document.getElementById('statPaid').textContent = '₦' + paid.toLocaleString(); document.getElementById('statLimit').textContent = '₦' + max.toLocaleString(); document.getElementById('statRemaining').textContent = '₦' + remaining.toLocaleString(); document.getElementById('paidBar').style.width = pct + '%'; document.getElementById('paidPct').textContent = pct.toFixed(1) + '% of daily limit used'; document.getElementById('statusBadge').innerHTML = exposure.paused ? '<span class="badge badge-paused">⏸ PAUSED</span>' : '<span class="badge badge-live">● LIVE</span>'; document.getElementById('pauseBtn').textContent = exposure.paused ? '▶️ RESUME GAME' : '⏸️ PAUSE GAME'; document.getElementById('pauseBtn').style.background = exposure.paused ? '#00b87a' : '#ef4444'; }
 async function logAudit(action, detail){ await addDoc(collection(db,'admin_audit'), { action, detail, by: 'admin', createdAt: serverTimestamp() }); }
-window.saveExposure = async function(){
-  const maxDaily = parseInt(document.getElementById('maxDaily').value) || 2000000;
-  const maxWin = parseInt(document.getElementById('maxWin').value) || 500000;
-  const maxBet = parseInt(document.getElementById('maxBet').value) || 100000;
-  if(maxWin > maxDaily){ showToast('Max Win cannot be bigger than Daily Limit'); return; }
-  exposure = { ...exposure, maxDailyPayout: maxDaily, maxWinPerBet: maxWin, maxBetPerRound: maxBet, maxLossPerPlayer: parseInt(document.getElementById('maxLossPerPlayer').value) || 500000, autoPausePct: parseInt(document.getElementById('autoPausePct').value) || 90, updatedAt: Date.now(), updatedBy: 'admin' };
-  await setDoc(doc(db,'game','exposure'), exposure, { merge: true });
-  await logAudit('SAVE_EXPOSURE', `Daily ₦${maxDaily} • MaxWin ₦${maxWin} • MaxBet ₦${maxBet}`);
-  updateUI(); showToast('Exposure saved');
-};
-window.togglePause = async function(){
-  exposure.paused = !exposure.paused;
-  await setDoc(doc(db,'game','exposure'), { paused: exposure.paused, updatedAt: Date.now() }, { merge: true });
-  await logAudit(exposure.paused ? 'PAUSE' : 'RESUME', exposure.paused ? 'Admin paused' : 'Admin resumed');
-  updateUI(); showToast(exposure.paused ? 'Game PAUSED' : 'Game RESUMED');
-};
-window.resetDaily = async function(){
-  if(!confirm('Reset Paid Today to ₦0?')) return;
-  exposure.paidToday = 0;
-  await setDoc(doc(db,'game','exposure'), { paidToday: 0, updatedAt: Date.now() }, { merge: true });
-  await logAudit('RESET_DAILY', 'Paid Today reset to ₦0');
-  updateUI(); showToast('Daily reset');
-};
-window.updateRtpLabel = function(){
-  const rtp = parseFloat(document.getElementById('rtpInput').value) || 97;
-  const edge = (100 - rtp).toFixed(1);
-  document.getElementById('rtpLabel').textContent = `RTP ${rtp}% = House Edge ${edge}% • Players get back ₦${rtp} for every ₦100 bet`;
-  document.getElementById('houseEdgeInput').value = edge;
-};
-window.saveSettings = async function(){
-  const rtp = parseFloat(document.getElementById('rtpInput').value);
-  if(rtp < 90 || rtp > 98){ showToast('RTP must be 90% to 98%'); return; }
-  settings = { ...settings, rtp, houseEdge: 100 - rtp, minBet: parseInt(document.getElementById('minBet').value) || 50, maxBet: parseInt(document.getElementById('maxBet2').value) || 100000, minDeposit: parseInt(document.getElementById('minDeposit').value) || 100, minWithdraw: parseInt(document.getElementById('minWithdraw').value) || 500, maxWithdrawDay: parseInt(document.getElementById('maxWithdrawDay').value) || 500000, withdrawFee: parseFloat(document.getElementById('withdrawFee').value) || 0, roundWait: parseInt(document.getElementById('roundWait').value) || 3, defaultCashout: parseFloat(document.getElementById('defaultCash').value) || 2.00, maxCrash: parseInt(document.getElementById('maxCrash').value) || 100, bonusAmt: parseInt(document.getElementById('bonusAmt').value) || 0, planeSpeed: document.getElementById('planeSpeed').value, soundDefault: document.getElementById('soundDefault').value, announcement: document.getElementById('announcement').value, supportPhone: document.getElementById('supportPhone').value, supportMsg: document.getElementById('supportMsg').value, paystackKey: document.getElementById('paystackKey').value, paystackSecret: document.getElementById('paystackSecret').value, updatedAt: Date.now(), updatedBy: 'admin' };
-  await setDoc(doc(db,'game','settings'), settings, { merge: true });
-  await setDoc(doc(db,'game','exposure'), { houseEdge: settings.houseEdge, maxBetPerRound: settings.maxBet }, { merge: true });
-  await logAudit('SAVE_SETTINGS', `RTP ${rtp}% • Min ₦${settings.minBet} • Max ₦${settings.maxBet}`);
-  showToast(`Settings saved — RTP ${rtp}% live`);
-};
-async function loadSettings(){
-  try{
-    const s = await getDoc(doc(db,'game','settings'));
-    if(s.exists()){
-      settings = { ...settings, ...s.data() };
-      document.getElementById('rtpInput').value = settings.rtp;
-      document.getElementById('houseEdgeInput').value = settings.houseEdge;
-      document.getElementById('minBet').value = settings.minBet;
-      document.getElementById('maxBet2').value = settings.maxBet;
-      document.getElementById('minDeposit').value = settings.minDeposit;
-      document.getElementById('minWithdraw').value = settings.minWithdraw;
-      document.getElementById('maxWithdrawDay').value = settings.maxWithdrawDay;
-      document.getElementById('withdrawFee').value = settings.withdrawFee;
-      document.getElementById('roundWait').value = settings.roundWait;
-      document.getElementById('defaultCash').value = settings.defaultCashout;
-      document.getElementById('maxCrash').value = settings.maxCrash;
-      document.getElementById('bonusAmt').value = settings.bonusAmt;
-      document.getElementById('supportPhone').value = settings.supportPhone;
-      document.getElementById('supportMsg').value = settings.supportMsg || '';
-      document.getElementById('paystackKey').value = settings.paystackKey || '';
-      document.getElementById('announcement').value = settings.announcement || '';
-      document.getElementById('planeSpeed').value = settings.planeSpeed || 'normal';
-      document.getElementById('soundDefault').value = settings.soundDefault || 'on';
-      document.getElementById('swChat').classList.toggle('on', !!settings.chatEnabled);
-      document.getElementById('swDep').classList.toggle('on', !!settings.depositEnabled);
-      document.getElementById('swWd').classList.toggle('on', !!settings.withdrawEnabled);
-      document.getElementById('swBonus').classList.toggle('on', !!settings.bonusEnabled);
-      document.getElementById('swMaint').classList.toggle('on', !!settings.maintenance);
-      updateRtpLabel();
-    }
-  }catch(e){}
-}
-window.testConnection = async function(){
-  const el = document.getElementById('testResult'); el.textContent = 'Testing...';
-  try{ await setDoc(doc(db,'game','exposure'), { testPing: Date.now() }, { merge: true }); el.style.color = '#059669'; el.textContent = '✅ Connected.'; }
-  catch(e){ el.style.color = '#ef4444'; el.textContent = '❌ Error: ' + e.message; }
-};
+window.saveExposure = async function(){ const maxDaily = parseInt(document.getElementById('maxDaily').value) || 2000000; const maxWin = parseInt(document.getElementById('maxWin').value) || 500000; const maxBet = parseInt(document.getElementById('maxBet').value) || 100000; if(maxWin > maxDaily){ showToast('Max Win cannot be bigger than Daily Limit'); return; } exposure = { ...exposure, maxDailyPayout: maxDaily, maxWinPerBet: maxWin, maxBetPerRound: maxBet, maxLossPerPlayer: parseInt(document.getElementById('maxLossPerPlayer').value) || 500000, autoPausePct: parseInt(document.getElementById('autoPausePct').value) || 90, updatedAt: Date.now(), updatedBy: 'admin' }; await setDoc(doc(db,'game','exposure'), exposure, { merge: true }); await logAudit('SAVE_EXPOSURE', `Daily ₦${maxDaily} • MaxWin ₦${maxWin} • MaxBet ₦${maxBet}`); updateUI(); showToast('Exposure saved'); };
+window.togglePause = async function(){ exposure.paused = !exposure.paused; await setDoc(doc(db,'game','exposure'), { paused: exposure.paused, updatedAt: Date.now() }, { merge: true }); await logAudit(exposure.paused ? 'PAUSE' : 'RESUME', exposure.paused ? 'Admin paused' : 'Admin resumed'); updateUI(); showToast(exposure.paused ? 'Game PAUSED' : 'Game RESUMED'); };
+window.resetDaily = async function(){ if(!confirm('Reset Paid Today to ₦0?')) return; exposure.paidToday = 0; await setDoc(doc(db,'game','exposure'), { paidToday: 0, updatedAt: Date.now() }, { merge: true }); await logAudit('RESET_DAILY', 'Paid Today reset to ₦0'); updateUI(); showToast('Daily reset'); };
+window.updateRtpLabel = function(){ const rtp = parseFloat(document.getElementById('rtpInput').value) || 97; const edge = (100 - rtp).toFixed(1); document.getElementById('rtpLabel').textContent = `RTP ${rtp}% = House Edge ${edge}% • Players get back ₦${rtp} for every ₦100 bet`; document.getElementById('houseEdgeInput').value = edge; };
+window.saveSettings = async function(){ const rtp = parseFloat(document.getElementById('rtpInput').value); if(rtp < 90 || rtp > 98){ showToast('RTP must be 90% to 98%'); return; } settings = { ...settings, rtp, houseEdge: 100 - rtp, minBet: parseInt(document.getElementById('minBet').value) || 50, maxBet: parseInt(document.getElementById('maxBet2').value) || 100000, minDeposit: parseInt(document.getElementById('minDeposit').value) || 100, minWithdraw: parseInt(document.getElementById('minWithdraw').value) || 500, maxWithdrawDay: parseInt(document.getElementById('maxWithdrawDay').value) || 500000, withdrawFee: parseFloat(document.getElementById('withdrawFee').value) || 0, roundWait: parseInt(document.getElementById('roundWait').value) || 3, defaultCashout: parseFloat(document.getElementById('defaultCash').value) || 2.00, maxCrash: parseInt(document.getElementById('maxCrash').value) || 100, bonusAmt: parseInt(document.getElementById('bonusAmt').value) || 0, planeSpeed: document.getElementById('planeSpeed').value, soundDefault: document.getElementById('soundDefault').value, announcement: document.getElementById('announcement').value, supportPhone: document.getElementById('supportPhone').value, supportMsg: document.getElementById('supportMsg').value, paystackKey: document.getElementById('paystackKey').value, paystackSecret: document.getElementById('paystackSecret').value, updatedAt: Date.now(), updatedBy: 'admin' }; await setDoc(doc(db,'game','settings'), settings, { merge: true }); await setDoc(doc(db,'game','exposure'), { houseEdge: settings.houseEdge, maxBetPerRound: settings.maxBet }, { merge: true }); await logAudit('SAVE_SETTINGS', `RTP ${rtp}% • Min ₦${settings.minBet} • Max ₦${settings.maxBet}`); showToast(`Settings saved — RTP ${rtp}% live`); };
+async function loadSettings(){ try{ const s = await getDoc(doc(db,'game','settings')); if(s.exists()){ settings = { ...settings, ...s.data() }; document.getElementById('rtpInput').value = settings.rtp; document.getElementById('houseEdgeInput').value = settings.houseEdge; document.getElementById('minBet').value = settings.minBet; document.getElementById('maxBet2').value = settings.maxBet; document.getElementById('minDeposit').value = settings.minDeposit; document.getElementById('minWithdraw').value = settings.minWithdraw; document.getElementById('maxWithdrawDay').value = settings.maxWithdrawDay; document.getElementById('withdrawFee').value = settings.withdrawFee; document.getElementById('roundWait').value = settings.roundWait; document.getElementById('defaultCash').value = settings.defaultCashout; document.getElementById('maxCrash').value = settings.maxCrash; document.getElementById('bonusAmt').value = settings.bonusAmt; document.getElementById('supportPhone').value = settings.supportPhone; document.getElementById('supportMsg').value = settings.supportMsg || ''; document.getElementById('paystackKey').value = settings.paystackKey || ''; document.getElementById('announcement').value = settings.announcement || ''; document.getElementById('planeSpeed').value = settings.planeSpeed || 'normal'; document.getElementById('soundDefault').value = settings.soundDefault || 'on'; document.getElementById('swChat').classList.toggle('on', !!settings.chatEnabled); document.getElementById('swDep').classList.toggle('on', !!settings.depositEnabled); document.getElementById('swWd').classList.toggle('on', !!settings.withdrawEnabled); document.getElementById('swBonus').classList.toggle('on', !!settings.bonusEnabled); document.getElementById('swMaint').classList.toggle('on', !!settings.maintenance); updateRtpLabel(); } }catch(e){} }
+window.testConnection = async function(){ const el = document.getElementById('testResult'); el.textContent = 'Testing...'; try{ await setDoc(doc(db,'game','exposure'), { testPing: Date.now() }, { merge: true }); el.style.color = '#059669'; el.textContent = '✅ Connected.'; } catch(e){ el.style.color = '#ef4444'; el.textContent = '❌ Error: ' + e.message; } };
 function startListeners(){
   onSnapshot(doc(db,'game','exposure'), (s)=>{ if(!s.exists()) return; exposure = { ...exposure, ...s.data() }; updateUI(); });
-  onSnapshot(query(collection(db,'bets'), orderBy('createdAt','desc'), limit(20)), (snap)=>{
-    const tbody = document.getElementById('liveBets'); let html = ''; let online = 0;
-    snap.forEach(d=>{ const b = d.data(); online++; const cls = b.status === 'won' ? 'win' : b.status === 'playing' ? 'playing' : 'lose'; const res = b.status === 'won' ? `Won ₦${(b.payout||0).toLocaleString()}` : b.status === 'playing' ? 'Playing...' : 'Lost'; const time = b.createdAt?.toDate ? b.createdAt.toDate().toLocaleTimeString() : ''; html += `<tr><td>@${b.username||'player'}</td><td>₦${(b.stake||0).toLocaleString()}</td><td class="${cls}">${res}</td><td>${time}</td></tr>`; });
-    tbody.innerHTML = html || '<tr><td colspan="4" style="text-align:center;color:#9ca3af">No bets yet</td></tr>';
-    document.getElementById('statOnline').textContent = online;
-  });
-  onSnapshot(query(collection(db,'transactions'), orderBy('createdAt','desc'), limit(20)), (snap)=>{
-    const tbody = document.getElementById('wdList'); let html = '';
-    snap.forEach(d=>{ const t = d.data(); if(t.type !== 'withdraw_request' || t.status !== 'pending') return; html += `<tr><td>@${t.username||''}<br><small style="color:#6b7280">${t.name||''}</small></td><td>₦${(t.amount||0).toLocaleString()}</td><td>${t.bank||''}<br>${t.account||''}</td><td><button style="background:#00b87a;color:#fff;border:none;padding:7px 10px;border-radius:8px;font-weight:800;cursor:pointer" onclick="approveWd('${d.id}')">Approve</button> <button style="background:#ef4444;color:#fff;border:none;padding:7px 10px;border-radius:8px;font-weight:800;cursor:pointer" onclick="rejectWd('${d.id}')">Reject</button></td></tr>`; });
-    tbody.innerHTML = html || '<tr><td colspan="4" style="text-align:center;color:#9ca3af">No pending withdrawals</td></tr>';
-  });
-  onSnapshot(query(collection(db,'admin_audit'), orderBy('createdAt','desc'), limit(20)), (snap)=>{
-    const el = document.getElementById('auditLog'); let html = '';
-    snap.forEach(d=>{ const a = d.data(); const time = a.createdAt?.toDate ? a.createdAt.toDate().toLocaleString() : ''; html += `<div><b>${a.action}</b> — ${a.detail}<br><span>${time}</span></div>`; });
-    el.innerHTML = html || 'No changes yet.';
-  });
-  onSnapshot(query(collection(db,'bonus_history'), orderBy('createdAt','desc'), limit(20)), (snap)=>{
-    let html = '';
-    snap.forEach(d=>{ const b = d.data(); const time = b.createdAt?.toDate ? b.createdAt.toDate().toLocaleString() : ''; html += `<div style="border-bottom:1px solid #e6f4ec;padding:8px 0"><b>🎁 ₦${b.amount} → @${b.username}</b> — ${b.reason}<br><span style="color:#9ca3af">${time}</span></div>`; });
-    document.getElementById('bonusHistory').innerHTML = html || 'No bonuses yet.';
-  });
+  onSnapshot(query(collection(db,'bets'), orderBy('createdAt','desc'), limit(20)), (snap)=>{ const tbody = document.getElementById('liveBets'); let html = ''; let online = 0; snap.forEach(d=>{ const b = d.data(); online++; const cls = b.status === 'won' ? 'win' : b.status === 'playing' ? 'playing' : 'lose'; const res = b.status === 'won' ? `Won ₦${(b.payout||0).toLocaleString()}` : b.status === 'playing' ? 'Playing...' : 'Lost'; const time = b.createdAt?.toDate ? b.createdAt.toDate().toLocaleTimeString() : ''; html += `<tr><td>@${b.username||'player'}</td><td>₦${(b.stake||0).toLocaleString()}</td><td class="${cls}">${res}</td><td>${time}</td></tr>`; }); tbody.innerHTML = html || '<tr><td colspan="4" style="text-align:center;color:#9ca3af">No bets yet</td></tr>'; document.getElementById('statOnline').textContent = online; });
+  onSnapshot(query(collection(db,'transactions'), orderBy('createdAt','desc'), limit(20)), (snap)=>{ const tbody = document.getElementById('wdList'); let html = ''; snap.forEach(d=>{ const t = d.data(); if(t.type !== 'withdraw_request' || t.status !== 'pending') return; html += `<tr><td>@${t.username||''}<br><small style="color:#6b7280">${t.name||''}</small></td><td>₦${(t.amount||0).toLocaleString()}</td><td>${t.bank||''}<br>${t.account||''}</td><td><button style="background:#00b87a;color:#fff;border:none;padding:7px 10px;border-radius:8px;font-weight:800;cursor:pointer" onclick="approveWd('${d.id}')">Approve</button> <button style="background:#ef4444;color:#fff;border:none;padding:7px 10px;border-radius:8px;font-weight:800;cursor:pointer" onclick="rejectWd('${d.id}')">Reject</button></td></tr>`; }); tbody.innerHTML = html || '<tr><td colspan="4" style="text-align:center;color:#9ca3af">No pending withdrawals</td></tr>'; });
+  onSnapshot(query(collection(db,'admin_audit'), orderBy('createdAt','desc'), limit(20)), (snap)=>{ const el = document.getElementById('auditLog'); let html = ''; snap.forEach(d=>{ const a = d.data(); const time = a.createdAt?.toDate ? a.createdAt.toDate().toLocaleString() : ''; html += `<div><b>${a.action}</b> — ${a.detail}<br><span>${time}</span></div>`; }); el.innerHTML = html || 'No changes yet.'; });
+  onSnapshot(query(collection(db,'bonus_history'), orderBy('createdAt','desc'), limit(20)), (snap)=>{ let html = ''; snap.forEach(d=>{ const b = d.data(); const time = b.createdAt?.toDate ? b.createdAt.toDate().toLocaleString() : ''; html += `<div style="border-bottom:1px solid #e6f4ec;padding:8px 0"><b>🎁 ₦${b.amount} → @${b.username}</b> — ${b.reason}<br><span style="color:#9ca3af">${time}</span></div>`; }); document.getElementById('bonusHistory').innerHTML = html || 'No bonuses yet.'; });
+  startChatListener();
 }
 window.approveWd = async function(id){ if(!confirm('Did you verify this payment in your bank app?')) return; await updateDoc(doc(db,'transactions',id), { status: 'approved', approvedAt: Date.now() }); await logAudit('APPROVE_WD', 'Approved ' + id); showToast('Withdrawal approved'); };
 window.rejectWd = async function(id){ if(!confirm('Reject this withdrawal?')) return; await updateDoc(doc(db,'transactions',id), { status: 'rejected' }); await logAudit('REJECT_WD', 'Rejected ' + id); showToast('Withdrawal rejected'); };
